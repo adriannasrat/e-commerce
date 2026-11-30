@@ -152,7 +152,8 @@ test("checkout", async (t) => {
     assert.equal(order.delivery_ore, 14900);
     assert.equal(order.subtotal_ore, 100000);
     assert.equal(order.total_ore, 114900);
-    const { checkout_url: _, ...stored } = order;
+    const stored = { ...order };
+    delete stored.checkout_url;
     assert.deepEqual((await api("GET", `/orders/${order.id}`)).body, stored);
     assert.equal((await other("GET", `/orders/${order.id}`)).status, 404);
     assert.equal((await api("GET", "/orders/nope")).status, 404);

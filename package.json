@@ -26,7 +26,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest",
-    "lint": "eslint src --max-warnings 0",
+    "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc",
     "migrate": "node backend/migrate.js",
     "start:api": "node backend/server.js",
