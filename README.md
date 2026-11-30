@@ -253,6 +253,7 @@ GitHub Actions runs all of these and a production build on every pull request.
 ## Further reading
 
 - [Roadmap](docs/ROADMAP.md)
+- [Architecture decisions](docs/adr/README.md), one short record per major decision
 - [Backend development](docs/BACKEND_DEVELOPMENT.md)
 - [Styling architecture](docs/STYLING.md)
 
