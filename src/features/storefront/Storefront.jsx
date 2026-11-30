@@ -77,6 +77,24 @@ function useLinkNavigation() {
   };
 }
 
+// Runs once an element is on the page. A page visited for the first time
+// arrives a moment later, once its code has loaded. Returns a cleanup.
+function whenPresent(selector, run) {
+  const found = document.querySelector(selector);
+  if (found) {
+    run(found);
+    return undefined;
+  }
+  const observer = new MutationObserver(() => {
+    const element = document.querySelector(selector);
+    if (!element) return;
+    observer.disconnect();
+    run(element);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  return () => observer.disconnect();
+}
+
 // The page for the current address, inside the shared header, footer and bag.
 function StorefrontPages() {
   const route = useRoute();
@@ -148,15 +166,14 @@ function StorefrontPages() {
     )
       return;
     if (isCompare) {
-      const heading = document.getElementById("compare-all-title");
-      heading?.focus({ preventScroll: true });
-      heading?.scrollIntoView({ block: "start", behavior: "instant" });
-      return;
+      return whenPresent("#compare-all-title", (heading) => {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start", behavior: "instant" });
+      });
     }
     if (isCatalog || isJournal || isNotFound) {
-      document.querySelector("main h1")?.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "instant" });
-      return;
+      return whenPresent("main h1", (heading) => heading.focus({ preventScroll: true }));
     }
     document
       .getElementById("site-home")
