@@ -1,5 +1,5 @@
-import StorefrontPreview from "./features/storefront-preview/StorefrontPreview";
+import Storefront from "./features/storefront/Storefront";
 
 export default function App() {
-  return <StorefrontPreview />;
+  return <Storefront />;
 }

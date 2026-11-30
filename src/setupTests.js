@@ -1,8 +1,8 @@
 import "@testing-library/jest-dom/vitest";
 import { configure } from "@testing-library/react";
-import { setCatalogue } from "./features/storefront-preview/products";
-import { mockApi } from "./features/storefront-preview/testApi";
-import { testCatalogue } from "./features/storefront-preview/testCatalogue";
+import { setCatalogue } from "./features/storefront/products";
+import { mockApi } from "./features/storefront/testApi";
+import { testCatalogue } from "./features/storefront/testCatalogue";
 
 // Many tests render the whole storefront, which is slow in jsdom. CI runners
 // are several times slower than a development machine, so the default of one

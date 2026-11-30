@@ -72,7 +72,7 @@ flowchart TB
   stripe -- "signed webhook" --> api
 ```
 
-The frontend lives in `src/features/storefront-preview/`, grouped by feature with
+The frontend lives in `src/features/storefront/`, grouped by feature with
 styles beside their components. Every page has its own URL, such as `/store` or
 `/product/form-05`, and `routes.ts` both builds and reads those addresses. The
 session, the catalogue and the signed-in cart live in one TanStack Query cache.
@@ -243,7 +243,7 @@ GitHub Actions runs all of these and a production build on every pull request.
 
 | Path | Purpose |
 | --- | --- |
-| `src/features/storefront-preview/` | The storefront: pages, bag, account forms and styles |
+| `src/features/storefront/` | The storefront: pages, bag, account forms and styles |
 | `backend/app.js`, `backend/server.js` | Express setup and server startup |
 | `backend/routes/`, `backend/services/`, `backend/models/` | HTTP, business logic and persistence |
 | `backend/migrations/` | Versioned database migrations |
