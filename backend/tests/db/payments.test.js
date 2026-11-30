@@ -13,7 +13,7 @@ test("payments", async (t) => {
     return api;
   };
   const stocked = (stock) =>
-    Product.create({ title: `Model ${stock}`, description: "d", price_ore: 100000, imageUrl: "x", stock_quantity: stock });
+    Product.create({ title: `Model ${stock}`, description: "d", price_ore: 100000, stock_quantity: stock });
   const order = async (api, product, amount = 1, delivery = "standard") => {
     const cartId = (await api("PUT", `/cart/items/${product.id}`, { amount })).body.id;
     return (await api("POST", "/orders", { cartId, delivery })).body;

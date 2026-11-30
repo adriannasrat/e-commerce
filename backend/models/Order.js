@@ -1,11 +1,11 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../config/database");
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
 // pending: placed, awaiting payment. paid: payment confirmed. cancelled: never paid.
-const ORDER_STATUSES = ["pending", "paid", "cancelled"];
-const DELIVERIES = ["standard", "express"];
+const ORDER_STATUSES = ['pending', 'paid', 'cancelled'];
+const DELIVERIES = ['standard', 'express'];
 
-const Order = sequelize.define("Order", {
+const Order = sequelize.define('Order', {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,
@@ -28,7 +28,7 @@ const Order = sequelize.define("Order", {
   delivery: {
     type: DataTypes.STRING(16),
     allowNull: false,
-    defaultValue: "standard",
+    defaultValue: 'standard',
     validate: { isIn: [DELIVERIES] },
   },
   delivery_ore: {

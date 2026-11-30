@@ -91,7 +91,7 @@ test("ratings without an owner survive adding user_id", async () => {
     await db.query(
       `INSERT INTO Ratings (rating, product_id, createdAt, updatedAt) VALUES (4, 1, ${now}, ${now})`,
     );
-  });
+  }, "004-rating-owner.js");
   const rows = await sequelize.query("SELECT rating, user_id FROM Ratings", {
     type: QueryTypes.SELECT,
   });

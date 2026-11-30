@@ -37,7 +37,6 @@ const toItem = ({ amount, Product: product }) => ({
   title: product.title,
   amount,
   price_ore: product.price_ore,
-  imageUrl: product.imageUrl,
 });
 
 async function getCart(userId) {
