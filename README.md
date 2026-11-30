@@ -257,4 +257,9 @@ GitHub Actions runs all of these and a production build on every pull request.
 - [Backend development](docs/BACKEND_DEVELOPMENT.md)
 - [Styling architecture](docs/STYLING.md)
 
+## License
+
+The code is released under the [MIT License](LICENSE). The images and films in
+`public/media` and the screenshots in `docs/screenshots` are not covered by it.
+
 Built by Adrian Nasrat.

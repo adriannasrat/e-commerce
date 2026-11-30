@@ -19,7 +19,7 @@ const finishesIn = (category) =>
     .filter((item) => item.image.category === category)
     .map((item) => item.finishName);
 
-export default function ProductDetail({ product, onAddToBag }) {
+export default function ProductDetail({ product, onAddToBag, onBuyNow }) {
   const title = useRef(null);
   const [imageView, setImageView] = useState("full");
   const [zoom, setZoom] = useState(false);
@@ -135,7 +135,7 @@ export default function ProductDetail({ product, onAddToBag }) {
               Only {product.finishName} is available for this model.
             </small>
           </div>
-          <ProductPurchaseOptions product={product} onAddToBag={onAddToBag} />
+          <ProductPurchaseOptions product={product} onAddToBag={onAddToBag} onBuyNow={onBuyNow} />
         </div>
         <ScrollReveal className="product-detail-gallery" variant="zoom">
           <button
