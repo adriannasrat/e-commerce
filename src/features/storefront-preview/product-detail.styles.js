@@ -185,11 +185,11 @@ const styles = [
   { ".product-purchase": { marginTop: "28px" } },
   { ".product-fulfilment": { display: "grid", gap: "16px", padding: "20px", border: line, borderRadius: "var(--rx-radius-card)" } },
   { ".product-fulfilment > div": { display: "flex", gap: "12px", alignItems: "flex-start" } },
-  { ".product-fulfilment > div > svg,\n.product-help > svg": { width: "22px", color: "var(--rx-ink)" } },
+  { ".product-fulfilment > div > svg": { width: "22px", color: "var(--rx-ink)" } },
   { ".product-fulfilment strong": { display: "block", fontSize: "14px", fontWeight: "600" } },
   { ".product-fulfilment p": { margin: "0", fontSize: "12px", color: "var(--rx-muted)" } },
   {
-    ".product-fulfilment button,\n.product-save button,\n.product-help button": {
+    ".product-fulfilment button,\n.product-save button": {
       display: "inline-flex",
       alignItems: "center",
       gap: "4px",
@@ -204,8 +204,8 @@ const styles = [
       cursor: "pointer",
     },
   },
-  { ".product-fulfilment button:hover,\n.product-save button:hover,\n.product-help button:hover": { textDecoration: "underline" } },
-  { ".product-fulfilment button svg,\n.product-help button svg": { width: "14px", height: "14px" } },
+  { ".product-fulfilment button:hover,\n.product-save button:hover": { textDecoration: "underline" } },
+  { ".product-fulfilment button svg": { width: "14px", height: "14px" } },
   { ".product-purchase-buttons": { display: "grid", gap: "10px", marginTop: "20px" } },
   {
     ".product-purchase-buttons .bag-button": {
@@ -231,17 +231,6 @@ const styles = [
   { ".product-save strong": { display: "block", fontSize: "14px", fontWeight: "600" } },
   { ".product-save p": { margin: "2px 0 4px", fontSize: "12px", color: "var(--rx-muted)" } },
   { ".product-save svg": { width: "16px" } },
-  {
-    ".product-help": {
-      display: "flex",
-      alignItems: "center",
-      gap: "8px",
-      marginTop: "16px",
-      paddingTop: "16px",
-      borderTop: line,
-      fontSize: "12px",
-    },
-  },
   // Product information disclosures
   {
     ".product-detail-information": {

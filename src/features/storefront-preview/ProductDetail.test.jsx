@@ -88,12 +88,13 @@ test("purchase controls add the selected model and save it across visits", () =>
   ).toHaveAttribute("aria-pressed", "false");
 });
 
-test("delivery and payment actions explain the demo and test-mode payment", () => {
-  render(<ProductDetail product={products[0]} />);
+test("express checkout buys the model straight away, and pickup says it is not offered", () => {
+  const onBuyNow = vi.fn();
+  render(<ProductDetail product={products[0]} onBuyNow={onBuyNow} />);
   fireEvent.click(screen.getByRole("button", { name: "Express checkout" }));
-  expect(
-    screen.getByRole("dialog", { name: /Express checkout/ }),
-  ).toHaveTextContent("no real card is charged");
+  expect(onBuyNow).toHaveBeenCalledWith(products[0].id);
+  expect(screen.getByText("Not available. Every order is delivered.")).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: /Check availability|Contact us/ })).toBeNull();
 });
 
 test("recommendation navigation exposes other products", () => {

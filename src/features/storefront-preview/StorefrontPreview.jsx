@@ -103,6 +103,11 @@ function Storefront() {
     bag.add(id);
     navigate(paths.added(id));
   }
+  // Checkout opens once the bag holds the model, so it never shows empty.
+  async function buyNow(id) {
+    await bag.add(id);
+    navigate(paths.checkout);
+  }
   const addedProduct = products.find((item) => item.id === addedId);
   const product = products.find((item) => item.id === productId);
   const pageName =
@@ -202,6 +207,7 @@ function Storefront() {
                   key={product.id}
                   product={product}
                   onAddToBag={addToBag}
+                  onBuyNow={buyNow}
                 />
               ) : (
                 <NotFound

@@ -5,9 +5,7 @@ import LocalShippingOutlined from "@mui/icons-material/LocalShippingOutlined";
 import ShoppingBagOutlined from "@mui/icons-material/ShoppingBagOutlined";
 import BookmarkBorder from "@mui/icons-material/BookmarkBorder";
 import Bookmark from "@mui/icons-material/Bookmark";
-import ForumOutlined from "@mui/icons-material/ForumOutlined";
 import AddCircleOutline from "@mui/icons-material/AddCircleOutline";
-import ArrowOutward from "@mui/icons-material/ArrowOutward";
 import CreditCardOutlined from "@mui/icons-material/CreditCardOutlined";
 import Close from "@mui/icons-material/Close";
 import { readSavedProducts, writeSavedProducts } from "./savedProducts";
@@ -17,21 +15,10 @@ const messages = {
     "Delivery details",
     "This is a portfolio collection. Shipping dates and delivery services are not available for these concept products.",
   ],
-  pickup: [
-    "Pickup availability",
-    "These headphones are concept products. There are no physical stores or pickup locations.",
-  ],
-  checkout: [
-    "Express checkout",
-    "Checkout takes payment through Stripe in test mode, so no real card is charged. Add this model to your bag and check out to try it.",
-  ],
-  help: [
-    "Here to help",
-    "Explore the product information below, or compare another model in the collection. Live customer support is not available in this portfolio preview.",
-  ],
 };
 
-export default function ProductPurchaseOptions({ product, onAddToBag }) {
+// Express checkout puts the model in the bag and goes straight to checkout.
+export default function ProductPurchaseOptions({ product, onAddToBag, onBuyNow }) {
   const [dialog, setDialog] = useState(null);
   const [saved, setSaved] = useState(readSavedProducts);
   const isSaved = saved.includes(product.id);
@@ -59,16 +46,14 @@ export default function ProductPurchaseOptions({ product, onAddToBag }) {
           <ShoppingBagOutlined />
           <div>
             <strong>Pickup</strong>
-            <button onClick={() => setDialog("pickup")}>
-              Check availability <AddCircleOutline />
-            </button>
+            <p>Not available. Every order is delivered.</p>
           </div>
         </div>
       </div>
       <div className="product-purchase-buttons">
         <button
           className="bag-button product-express"
-          onClick={() => setDialog("checkout")}
+          onClick={() => onBuyNow?.(product.id)}
         >
           <CreditCardOutlined /> Express checkout
         </button>
@@ -86,15 +71,6 @@ export default function ProductPurchaseOptions({ product, onAddToBag }) {
           {isSaved ? <Bookmark /> : <BookmarkBorder />}
           {isSaved ? "Saved for later" : "Save for later"}
         </button>
-      </div>
-      <div className="product-help">
-        <ForumOutlined />
-        <span>
-          <strong>Need some help?</strong>{" "}
-          <button onClick={() => setDialog("help")}>
-            Contact us <ArrowOutward />
-          </button>
-        </span>
       </div>
       <StorefrontDialog
         open={Boolean(dialog)}
