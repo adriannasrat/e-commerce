@@ -12,7 +12,7 @@ beforeEach(() => {
 test('adding opens recommendations, extra items stay on the page, and refresh does not add duplicates', async () => {
   window.history.replaceState(null, '', '/product/black');
   const { unmount } = render(<Storefront />);
-  fireEvent.click(screen.getByRole('button', { name: 'Add to bag' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Add to bag' }));
   expect(await screen.findByRole('heading', { name: 'Added to your bag.' })).toBeInTheDocument();
   expect(window.location.pathname).toBe('/bag/added/black');
   const white = screen.getByRole('article', { name: 'Halo' });

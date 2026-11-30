@@ -12,7 +12,7 @@ beforeEach(() => {
 test('catalog filters narrow the grid and adding a model opens its confirmation', async () => {
   window.history.replaceState({}, '', '/store');
   render(<Storefront />);
-  const filters = screen.getByRole('group', { name: 'Filter by fit' });
+  const filters = await screen.findByRole('group', { name: 'Filter by fit' });
   fireEvent.click(within(filters).getByRole('button', { name: 'In-ear' }));
   const addButtons = (series) => new RegExp(`Add (${collectionModels(series).map((model) => model.name).join('|')}) to bag`);
   expect(screen.getAllByRole('button', { name: addButtons('in-ear') })).toHaveLength(collectionModels('in-ear').length);
@@ -22,10 +22,10 @@ test('catalog filters narrow the grid and adding a model opens its confirmation'
   expect(window.location.pathname).toBe('/bag/added/pocket-06');
 });
 
-test('cross-series comparison links to the chosen model and prevents duplicate choices', () => {
+test('cross-series comparison links to the chosen model and prevents duplicate choices', async () => {
   window.history.replaceState({}, '', '/compare');
   render(<Storefront />);
-  const compare = screen.getByRole('region', { name: 'Which pair is yours?' });
+  const compare = await screen.findByRole('region', { name: 'Which pair is yours?' });
   fireEvent.change(within(compare).getByLabelText('Headphone 1'), { target: { value: 'silver' } });
   expect(within(compare).getByRole('link', { name: 'Explore Halo' })).toHaveAttribute('href', '/product/silver');
   expect(within(within(compare).getByLabelText('Headphone 2')).getByRole('option', { name: 'Halo' })).toBeDisabled();
