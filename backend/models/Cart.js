@@ -1,8 +1,8 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../config/database");
-const User = require("./User");
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
+const User = require('./User');
 
-const Cart = sequelize.define("Cart", {
+const Cart = sequelize.define('Cart', {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,
@@ -13,7 +13,7 @@ const Cart = sequelize.define("Cart", {
     allowNull: false,
     references: {
       model: User,
-      key: "id",
+      key: 'id',
     },
   },
 });

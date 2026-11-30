@@ -1,8 +1,8 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../config/database");
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
 const SignInFailure = sequelize.define(
-  "SignInFailure",
+  'SignInFailure',
   {
     id: {
       type: DataTypes.INTEGER,
@@ -18,7 +18,7 @@ const SignInFailure = sequelize.define(
       allowNull: false,
     },
   },
-  { tableName: "SignInFailures", updatedAt: false },
+  { tableName: 'SignInFailures', updatedAt: false },
 );
 
 module.exports = SignInFailure;
