@@ -16,7 +16,8 @@ test("a recommendation opens its product details at the top", async () => {
   window.scrollTo = vi.fn();
   Element.prototype.scrollIntoView = vi.fn();
   render(<Storefront />);
-  const recommendations = screen.getByRole("region", {
+  // Product pages load when first visited.
+  const recommendations = await screen.findByRole("region", {
     name: "You may also like",
   });
   window.scrollTo.mockClear();

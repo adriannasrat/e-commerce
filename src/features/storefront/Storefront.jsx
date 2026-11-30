@@ -1,11 +1,10 @@
 import JournalFeature from "./shopping/JournalFeature";
 import Highlights from "./ui/Highlights";
-import CategoryPage from "./collections/CategoryPage";
 import Campaign from "./collections/Campaign";
 import { collections } from "./collections/collections";
 import StorefrontStyles from "./StorefrontStyles";
 import StorefrontFooter from "./footer/StorefrontFooter";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, useNavigate } from "react-router-dom";
 import useReveal from "./ui/useReveal";
@@ -13,26 +12,30 @@ import { ScopedCssBaseline } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import SiteHeader from "./SiteHeader";
 import HomeHero from "./HomeHero";
-import HeadphoneCollection from "./HeadphoneCollection";
 import theme from "./theme";
-import ListeningStories from "./ListeningStories";
-import ProductDetail from "./ProductDetail";
 import ProductShowcase from "./ProductShowcase";
 import PageErrorBoundary from "./PageErrorBoundary";
-import CheckoutPage from "./checkout/CheckoutPage";
-import OrderPage from "./checkout/OrderPage";
-import AccountPage from "./account/AccountPage";
 import { products } from "./products";
 import useRoute from "./useRoute";
 import useBag from "./bag/useBag";
-import BagPage from "./bag/BagPage";
-import AddedToBag from "./recommendations/AddedToBag";
-import SignInPage from "./auth/SignInPage";
 import { AuthProvider } from "./auth/AuthContext";
 import CatalogueGate from "./CatalogueGate";
-import { LoadingBar } from "./ui/Loading";
+import { LoadingBar, PageLoading } from "./ui/Loading";
 import { paths } from "./routes";
 import { createQueryClient } from "./queryClient";
+
+// Every page but the home page loads when it is first visited, so the first
+// visit downloads only what the home page needs.
+const CategoryPage = lazy(() => import("./collections/CategoryPage"));
+const HeadphoneCollection = lazy(() => import("./HeadphoneCollection"));
+const ListeningStories = lazy(() => import("./ListeningStories"));
+const ProductDetail = lazy(() => import("./ProductDetail"));
+const CheckoutPage = lazy(() => import("./checkout/CheckoutPage"));
+const OrderPage = lazy(() => import("./checkout/OrderPage"));
+const AccountPage = lazy(() => import("./account/AccountPage"));
+const BagPage = lazy(() => import("./bag/BagPage"));
+const AddedToBag = lazy(() => import("./recommendations/AddedToBag"));
+const SignInPage = lazy(() => import("./auth/SignInPage"));
 
 function NotFound({ title, detail, href, action }) {
   return (
@@ -72,6 +75,24 @@ function useLinkNavigation() {
     event.preventDefault();
     navigate(url.pathname + url.search + url.hash);
   };
+}
+
+// Runs once an element is on the page. A page visited for the first time
+// arrives a moment later, once its code has loaded. Returns a cleanup.
+function whenPresent(selector, run) {
+  const found = document.querySelector(selector);
+  if (found) {
+    run(found);
+    return undefined;
+  }
+  const observer = new MutationObserver(() => {
+    const element = document.querySelector(selector);
+    if (!element) return;
+    observer.disconnect();
+    run(element);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  return () => observer.disconnect();
 }
 
 // The page for the current address, inside the shared header, footer and bag.
@@ -145,15 +166,14 @@ function StorefrontPages() {
     )
       return;
     if (isCompare) {
-      const heading = document.getElementById("compare-all-title");
-      heading?.focus({ preventScroll: true });
-      heading?.scrollIntoView({ block: "start", behavior: "instant" });
-      return;
+      return whenPresent("#compare-all-title", (heading) => {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start", behavior: "instant" });
+      });
     }
     if (isCatalog || isJournal || isNotFound) {
-      document.querySelector("main h1")?.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "instant" });
-      return;
+      return whenPresent("main h1", (heading) => heading.focus({ preventScroll: true }));
     }
     document
       .getElementById("site-home")
@@ -197,6 +217,7 @@ function StorefrontPages() {
           <SiteHeader bag={bag} />
           <main id="site-main" tabIndex={-1} ref={main}>
             <PageErrorBoundary resetKey={pathname}>
+            <Suspense fallback={<PageLoading />}>
             {bag.error && (
               <p className="bag-error" role="alert">
                 {bag.error}
@@ -254,6 +275,7 @@ function StorefrontPages() {
               <Highlights />
               <JournalFeature />
             </div>
+            </Suspense>
             </PageErrorBoundary>
           </main>
           <StorefrontFooter currentPage={pageName} />

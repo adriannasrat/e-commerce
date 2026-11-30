@@ -188,6 +188,11 @@ session cookie. A production deploy runs the database migrations first, through
 `scripts/vercel-build.js`, and a failed migration stops the deploy. Preview
 deploys never migrate. Every merge to `main` deploys.
 
+`vercel.json` sends security headers with every page: a Content Security
+Policy that allows scripts, media and API calls from the site itself only,
+and forbids framing, together with `nosniff`, a strict referrer policy and a
+Permissions-Policy. The API sets its own with helmet.
+
 The database is a MySQL-compatible TiDB Cloud Starter cluster. Production needs
 `NODE_ENV=production`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` and
 `DB_SSL=true`, set in the Vercel project. TiDB ignores CHECK constraints until

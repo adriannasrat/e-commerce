@@ -93,3 +93,10 @@ test("an unknown address shows a not-found page that leads back to the collectio
   ).toHaveFocus();
   expect(window.location.pathname).toBe("/store");
 });
+
+test("the collection page's heading takes focus once the page has loaded", async () => {
+  window.history.replaceState({}, "", "/store");
+  window.scrollTo = vi.fn();
+  render(<Storefront />);
+  expect(await screen.findByRole("heading", { level: 1, name: "The collection." })).toHaveFocus();
+});

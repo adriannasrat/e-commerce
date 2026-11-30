@@ -31,3 +31,13 @@ export function LoadingBar() {
   }, [busy]);
   return <div className="rx-loading-bar" data-shown={shown} aria-hidden="true" />;
 }
+
+// Shown in place of a page while its code is still on the way.
+export function PageLoading() {
+  return (
+    <p className="storefront-loading rx-page-loading" role="status">
+      <Spinner large />
+      Loading…
+    </p>
+  );
+}

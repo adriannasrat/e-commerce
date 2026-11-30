@@ -11,6 +11,7 @@ const styles = [
     },
   },
   { ".storefront-status p": { margin: "0 0 16px" } },
+  { ".rx-page-loading": { minHeight: "60vh", justifyContent: "center", color: "var(--rx-muted)" } },
   {
     ".storefront-loading": {
       display: "flex",
