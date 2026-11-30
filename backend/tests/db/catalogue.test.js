@@ -5,7 +5,7 @@ const { startApi } = require('./helper');
 test('the catalogue lists the headphones and leaves older products out', async (t) => {
   const visitor = await startApi(t);
   const { Product } = require('../../models');
-  await Product.create({ title: 'Rose', description: 'A rose', price_ore: 4000, imageUrl: 'rose.jpg' });
+  await Product.create({ title: 'Rose', description: 'A rose', price_ore: 4000 });
 
   const { status, body } = await visitor()('GET', '/products');
   assert.equal(status, 200);
@@ -20,7 +20,6 @@ test('the catalogue lists the headphones and leaves older products out', async (
   assert.equal(form.price_ore, 179000);
   assert.equal(form.category, 'over-ear');
   assert.equal(form.stock_quantity, 25);
-  assert.equal(form.imageUrl, '/media/products/atlas.webp');
   const roles = (product) => product.media.map((item) => item.role + ':' + item.path);
   assert.deepEqual(roles(form), [
     'film:films/form-orbit.mp4',
@@ -34,5 +33,4 @@ test('the catalogue lists the headphones and leaves older products out', async (
   assert.ok(body.every((product) => product.media.some((item) => item.role === 'main')));
   const pocket = body.find((product) => product.slug === 'pocket-05');
   assert.equal(pocket.finish_name, 'Chalk');
-  assert.equal(pocket.imageUrl, '/media/products/pearl.webp');
 });

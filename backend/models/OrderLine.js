@@ -1,8 +1,8 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../config/database");
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
 // A line keeps the price it was bought at, whatever the product costs later.
-const OrderLine = sequelize.define("OrderLine", {
+const OrderLine = sequelize.define('OrderLine', {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,

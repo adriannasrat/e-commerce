@@ -74,7 +74,9 @@ function createApp({ logger = defaultLogger } = {}) {
   // Liveness for the host, outside the versioned API.
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
   app.use(API_PREFIX, createApi());
-  // Unexpected errors stay out of responses and logs: they can hold SQL or credentials.
+  // Unexpected errors stay out of responses and logs: they can hold SQL or
+  // credentials. Express knows an error handler by its four arguments.
+  // eslint-disable-next-line no-unused-vars
   app.use((error, req, res, next) => {
     const status = error.status || 500;
     if (status >= 500) req.log.error({ error: error.name }, 'Request failed');

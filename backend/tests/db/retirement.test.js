@@ -11,7 +11,6 @@ test("a retired product leaves the catalogue and cannot be bought, only removed"
       category: "over-ear",
       description: "d",
       price_ore: 100000,
-      imageUrl: "x",
       stock_quantity: 5,
     });
   const kept = await product("Kept");

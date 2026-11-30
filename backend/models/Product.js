@@ -1,7 +1,7 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../config/database");
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-const Product = sequelize.define("Product", {
+const Product = sequelize.define('Product', {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,
@@ -23,10 +23,6 @@ const Product = sequelize.define("Product", {
     type: DataTypes.INTEGER,
     allowNull: false,
     defaultValue: 0,
-  },
-  imageUrl: {
-    type: DataTypes.STRING,
-    allowNull: false,
   },
   slug: DataTypes.STRING(64),
   tagline: DataTypes.STRING,
