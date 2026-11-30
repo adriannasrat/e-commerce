@@ -10,7 +10,6 @@ test("the cart stays single and merges a guest bag safely", async (t) => {
       title,
       description: "d",
       price_ore: 100,
-      imageUrl: "x",
       stock_quantity: stock,
     });
   const roomy = await product("Roomy", 10);

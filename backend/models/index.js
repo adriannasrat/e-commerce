@@ -2,7 +2,6 @@ const Product = require('./Product');
 const User = require('./User');
 const Cart = require('./Cart');
 const CartRow = require('./CartRow');
-const Rating = require('./Rating');
 const Session = require('./Session');
 const SignInFailure = require('./SignInFailure');
 const ProductMedia = require('./ProductMedia');
@@ -19,11 +18,7 @@ CartRow.belongsTo(Cart, { foreignKey: 'cart_id' });
 Product.hasMany(CartRow, { foreignKey: 'product_id', onDelete: 'CASCADE' });
 CartRow.belongsTo(Product, { foreignKey: 'product_id' });
 
-Product.hasMany(Rating, { foreignKey: 'product_id', onDelete: 'CASCADE' });
-Rating.belongsTo(Product, { foreignKey: 'product_id' });
 
-User.hasMany(Rating, { foreignKey: 'user_id', onDelete: 'CASCADE' });
-Rating.belongsTo(User, { foreignKey: 'user_id' });
 
 Session.belongsTo(User, { foreignKey: 'user_id' });
 
@@ -37,4 +32,4 @@ Order.hasMany(OrderLine, { foreignKey: 'order_id', as: 'lines', onDelete: 'CASCA
 OrderLine.belongsTo(Order, { foreignKey: 'order_id' });
 OrderLine.belongsTo(Product, { foreignKey: 'product_id' });
 
-module.exports = { Product, ProductMedia, User, Cart, CartRow, Order, OrderLine, Rating, Session, SignInFailure };
+module.exports = { Product, ProductMedia, User, Cart, CartRow, Order, OrderLine, Session, SignInFailure };

@@ -24,10 +24,6 @@ const Product = sequelize.define('Product', {
     allowNull: false,
     defaultValue: 0,
   },
-  imageUrl: {
-    type: DataTypes.STRING,
-    allowNull: false,
-  },
   slug: DataTypes.STRING(64),
   tagline: DataTypes.STRING,
   finish_name: DataTypes.STRING(64),

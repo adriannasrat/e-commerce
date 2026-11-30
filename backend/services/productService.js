@@ -1,5 +1,5 @@
-const { Op, Sequelize } = require('sequelize');
-const { Product, ProductMedia, Rating } = require('../models');
+const { Op } = require('sequelize');
+const { Product, ProductMedia } = require('../models');
 
 const attributes = [
   'id',
@@ -10,12 +10,10 @@ const attributes = [
   'category',
   'description',
   'price_ore',
-  'imageUrl',
   'stock_quantity',
-  [Sequelize.fn('IFNULL', Sequelize.fn('AVG', Sequelize.col('Ratings.rating')), 0), 'average_rating'],
 ];
 
-const summary = { attributes, include: [{ model: Rating, attributes: [] }], group: ['Product.id'] };
+const summary = { attributes };
 
 const toMedia = (row) => ({
   role: row.role,
@@ -33,8 +31,7 @@ const toMedia = (row) => ({
   tone: row.tone,
 });
 
-// Media is loaded in a second query: joining it into the grouped rating query
-// would multiply rows and skew the average rating.
+// Media is loaded in a second query, one row per picture or film.
 async function withMedia(products) {
   if (!products.length) return [];
   const rows = await ProductMedia.findAll({

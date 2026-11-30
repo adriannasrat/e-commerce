@@ -20,7 +20,6 @@ test("checkout", async (t) => {
       title: `Model ${stock}-${price}`,
       description: "d",
       price_ore: price,
-      imageUrl: "x",
       stock_quantity: stock,
     });
   const fill = async (api, product, amount) =>
