@@ -29,7 +29,7 @@ test("demo accounts and the nightly reset", async (t) => {
       const shopper = visitor();
       const { body: account } = await shopper("POST", "/demo/sign-in");
       const product = await Product.create({
-        title: "Demo model", description: "d", price_ore: 100000, imageUrl: "x", stock_quantity: 4,
+        title: "Demo model", description: "d", price_ore: 100000, stock_quantity: 4,
       });
       const { body: cart } = await shopper("PUT", `/cart/items/${product.id}`, { amount: 2 });
       const { body: order } = await shopper("POST", "/orders", { cartId: cart.id });

@@ -1,7 +1,7 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../config/database");
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config/database');
 
-const Session = sequelize.define("Session", {
+const Session = sequelize.define('Session', {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,
