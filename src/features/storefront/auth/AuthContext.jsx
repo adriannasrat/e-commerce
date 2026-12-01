@@ -4,16 +4,9 @@ import { api } from "../api";
 
 const sessionKey = ["session"];
 
-// A 401 means signed out. Other failures are retried by the query client and
-// count as signed out only if they persist.
-async function loadSession() {
-  try {
-    return await api("GET", "/users/me");
-  } catch (error) {
-    if (error.status === 401) return null;
-    throw error;
-  }
-}
+// The signed-in user, or null for a guest. Failures are retried by the query
+// client and count as signed out only if they persist.
+const loadSession = () => api("GET", "/users/me");
 
 const AuthContext = createContext({ user: null });
 export const useAuth = () => useContext(AuthContext);

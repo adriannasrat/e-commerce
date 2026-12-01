@@ -39,7 +39,7 @@ test("demo accounts and the nightly reset", async (t) => {
       assert.equal(fakeStripe.sessions.get(`cs_test_${order.id}`).open, false);
       assert.equal((await Product.findByPk(product.id)).stock_quantity, 4);
       assert.equal(await User.findByPk(account.id), null);
-      assert.equal((await shopper("GET", "/users/me")).status, 401);
+      assert.equal((await shopper("GET", "/users/me")).body, null);
     },
   );
 
@@ -100,8 +100,8 @@ test("demo accounts and the nightly reset", async (t) => {
         (await Product.findByPk(product.id)).stock_quantity,
         DEMO_STOCK,
       );
-      assert.equal((await shopper("GET", "/users/me")).status, 401);
-      assert.equal((await signedUp("GET", "/users/me")).status, 401);
+      assert.equal((await shopper("GET", "/users/me")).body, null);
+      assert.equal((await signedUp("GET", "/users/me")).body, null);
     },
   );
 });
