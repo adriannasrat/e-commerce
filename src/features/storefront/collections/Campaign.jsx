@@ -24,7 +24,7 @@ export default function Campaign({ category, modelId, title, caption, tone }) {
         <p className="sound-campaign-price">From {formatPrice(model.price)}</p>
         <div className="rx-actions sound-actions">
           <a className="rx-btn" href={productHref(model.id)}>
-            Learn more
+            Learn more{" "}<span className="site-sr-only">about {model.name}</span>
           </a>
           <a
             className="rx-btn rx-btn--ghost"

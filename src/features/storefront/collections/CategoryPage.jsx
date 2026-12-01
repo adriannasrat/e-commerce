@@ -63,7 +63,7 @@ function HeroGallery({ models, collection }) {
             </div>
             <div className="sound-gallery-actions">
               <a className="rx-btn rx-btn--small" href={productHref(model.id)}>
-                Learn more
+                Learn more{" "}<span className="site-sr-only">about {model.name}</span>
               </a>
               <a className="rx-link" href={productHref(model.id)}>
                 Buy

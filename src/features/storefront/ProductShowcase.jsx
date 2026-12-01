@@ -49,9 +49,8 @@ export default function ProductShowcase() {
                   <a
                     className="rx-btn rx-btn--small"
                     href={href}
-                    aria-label={`Learn more about ${name}`}
                   >
-                    Learn more
+                    Learn more{" "}<span className="site-sr-only">about {name}</span>
                   </a>
                   <a
                     className="rx-btn rx-btn--small rx-btn--ghost"
