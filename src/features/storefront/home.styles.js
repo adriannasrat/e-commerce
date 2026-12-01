@@ -310,7 +310,6 @@ const styles = [
       gap: "20px",
       margin: "0",
       padding: "0 var(--rx-gutter)",
-      listStyle: "none",
       transform: "translateX(calc(var(--index) * -1 * (var(--slide) + 20px)))",
       transition: "transform 700ms var(--ease-in-out)",
     },
@@ -392,9 +391,8 @@ const styles = [
     ".rx-highlights-dots": {
       display: "flex",
       alignItems: "center",
-      gap: "4px",
       minHeight: "56px",
-      padding: "0 16px",
+      padding: "0 12px",
       borderRadius: "980px",
       background: "rgba(232, 232, 237, 0.7)",
       backdropFilter: "blur(10px)",
@@ -403,25 +401,19 @@ const styles = [
   {
     ".rx-highlights-dots button": {
       position: "relative",
+      // An 8px dot inside a clear 8px border: a 24px target that looks unchanged.
+      boxSizing: "content-box",
       width: "8px",
       height: "8px",
-      margin: "0 4px",
       padding: "0",
       overflow: "hidden",
-      border: "0",
+      border: "8px solid transparent",
       borderRadius: "980px",
       background: "rgba(0, 0, 0, 0.42)",
+      backgroundClip: "padding-box",
       cursor: "pointer",
       transition:
         "width 400ms var(--ease-out),\n    background-color 300ms ease",
-    },
-  },
-  {
-    // Enlarge the hit area without changing the dot.
-    ".rx-highlights-dots button::before": {
-      content: '""',
-      position: "absolute",
-      inset: "-18px -6px",
     },
   },
   {
