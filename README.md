@@ -260,6 +260,7 @@ GitHub Actions runs all of these and a production build on every pull request.
 - [Roadmap](docs/ROADMAP.md)
 - [Architecture decisions](docs/adr/README.md), one short record per major decision
 - [Case study: the checkout](docs/CHECKOUT_CASE_STUDY.md), how payment, stock and the bag stay consistent
+- [Lighthouse results](docs/LIGHTHOUSE.md), performance 97 to 100 on every measured page, and what was fixed to get there
 - [Backend development](docs/BACKEND_DEVELOPMENT.md)
 - [Styling architecture](docs/STYLING.md)
 

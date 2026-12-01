@@ -167,7 +167,7 @@ const styles = [
     ".sign-in-kicker": {
       fontSize: "11px",
       letterSpacing: "0.14em",
-      color: "#777770",
+      color: "#6e6e68",
       margin: "0 0 16px",
     },
   },
@@ -340,7 +340,7 @@ const styles = [
   {
     ".sign-in-panel-bottom": {
       fontSize: "11px",
-      color: "#777770",
+      color: "#6e6e68",
     },
   },
   {

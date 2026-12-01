@@ -66,7 +66,7 @@ Checkout guarantees, which every change must keep:
 
 - [x] Add screenshots, an architecture diagram and the demo link to the README.
 - [x] Record major decisions in `docs/adr/`.
-- [ ] Publish Lighthouse results and a short case study of the checkout design.
+- [x] Publish [Lighthouse results](LIGHTHOUSE.md) and a short [case study of the checkout design](CHECKOUT_CASE_STUDY.md).
 
 ## Out of scope
 
