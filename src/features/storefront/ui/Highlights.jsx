@@ -126,11 +126,11 @@ export default function Highlights() {
           touch.current = null;
         }}
       >
-        <ul className="rx-highlights-track" style={{ "--index": index }}>
+        <div className="rx-highlights-track" style={{ "--index": index }}>
           {slides.map(({ id, eyebrow, title, photo, product, theme }, position) => {
             const active = position === index;
             return (
-              <li
+              <div
                 key={id}
                 className={`rx-highlight${theme === "light" ? " rx-highlight--light" : ""}`}
                 role="group"
@@ -153,10 +153,10 @@ export default function Highlights() {
                     Learn more about {product.name}
                   </a>
                 </div>
-              </li>
+              </div>
             );
           })}
-        </ul>
+        </div>
       </div>
       <div className="rx-highlights-controls">
         <div className="rx-highlights-dots">

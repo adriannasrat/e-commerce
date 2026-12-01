@@ -21,7 +21,7 @@ afterEach(() => {
 test("the hero leads to the over-ear page and the store", () => {
   render(<HomeHero />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Less noise. More feeling.");
-  expect(screen.getByRole("link", { name: "Learn more" })).toHaveAttribute("href", "/over-ear");
+  expect(screen.getByRole("link", { name: "Learn more about over-ear headphones" })).toHaveAttribute("href", "/over-ear");
   expect(screen.getByRole("link", { name: "Shop all" })).toHaveAttribute("href", "/store");
 });
 
@@ -48,6 +48,6 @@ test("the hero keeps its message if the film cannot load", () => {
   render(<HomeHero />);
   // Neither copy could play: the last source reports it.
   fireEvent.error(screen.getByLabelText(films.home.description).querySelector("source:last-of-type"));
-  expect(screen.getByRole("link", { name: "Learn more" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Learn more about over-ear headphones" })).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: /film/ })).toBeNull();
 });

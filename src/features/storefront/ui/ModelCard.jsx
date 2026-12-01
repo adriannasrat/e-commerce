@@ -34,7 +34,7 @@ export default function ModelCard({ product, onAddToBag, headingLevel = 3 }) {
       <p className="rx-model-price">From {formatPrice(product.price)}</p>
       <div className="rx-model-actions">
         <a className="rx-btn rx-btn--small" href={href}>
-          Learn more
+          Learn more{" "}<span className="site-sr-only">about {product.name}</span>
         </a>
         {onAddToBag ? (
           <button

@@ -25,7 +25,7 @@ export default function HomeHero() {
         <p className="site-hero-price">From {formatPrice(fromPrice)}</p>
         <div className="rx-actions">
           <a className="rx-btn" href={collectionHref("over-ear")}>
-            Learn more
+            Learn more{" "}<span className="site-sr-only">about over-ear headphones</span>
           </a>
           <a className="rx-btn rx-btn--ghost" href={paths.store}>
             Shop all

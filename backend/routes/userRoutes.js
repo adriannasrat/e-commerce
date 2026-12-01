@@ -1,5 +1,5 @@
 const express = require('express');
-const { endSession, requireUser, startSession } = require('../auth/session');
+const { endSession, startSession } = require('../auth/session');
 const { wrap } = require('../http');
 const { authenticate, createUser, toPublicUser } = require('../services/userService');
 const { removeDemoUser } = require('../services/demoService');
@@ -24,8 +24,10 @@ router.post('/signout', wrap(async (req, res) => {
   res.status(204).end();
 }));
 
-router.get('/me', requireUser, (req, res) => {
-  res.json(toPublicUser(req.user));
+// Who is signed in, or null for a guest. Asked on every page, so a guest gets
+// an answer rather than an error.
+router.get('/me', (req, res) => {
+  res.json(req.user ? toPublicUser(req.user) : null);
 });
 
 module.exports = router;

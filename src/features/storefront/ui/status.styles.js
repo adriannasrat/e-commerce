@@ -11,7 +11,9 @@ const styles = [
     },
   },
   { ".storefront-status p": { margin: "0 0 16px" } },
-  { ".rx-page-loading": { minHeight: "60vh", justifyContent: "center", color: "var(--rx-muted)" } },
+  // A full screen tall, so the footer stays below the fold while the page loads
+  // and does not jump when it arrives.
+  { ".rx-page-loading": { minHeight: "100svh", justifyContent: "center", color: "var(--rx-muted)" } },
   {
     ".storefront-loading": {
       display: "flex",

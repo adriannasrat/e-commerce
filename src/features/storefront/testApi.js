@@ -11,7 +11,7 @@ const json = (status, data) => ({
 let routes = {};
 export const mockApi = {
   reset() {
-    routes = { "GET /users/me": () => json(401, { error: "Sign in required" }) };
+    routes = { "GET /users/me": () => json(200, null) };
   },
   on(route, status, data) {
     routes[route] = (body) => json(status, typeof data === "function" ? data(body) : data);

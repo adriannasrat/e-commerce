@@ -7,7 +7,7 @@ test('accounts, sessions and passwords', async (t) => {
   const api = visitor();
   const credentials = { email: 'Ada@Example.test', password: 'long enough' };
 
-  assert.equal((await api('GET', '/users/me')).status, 401);
+  assert.equal((await api('GET', '/users/me')).body, null);
   assert.equal((await api('POST', '/users/signup', { ...credentials, password: 'short' })).status, 400);
 
   const signup = await api('POST', '/users/signup', credentials);
@@ -21,7 +21,7 @@ test('accounts, sessions and passwords', async (t) => {
   assert.equal((await visitor()('POST', '/users/signin', { ...credentials, password: 'wrong password' })).status, 401);
 
   assert.equal((await api('POST', '/users/signout')).status, 204);
-  assert.equal((await api('GET', '/users/me')).status, 401);
+  assert.equal((await api('GET', '/users/me')).body, null);
 
   const signin = await api('POST', '/users/signin', credentials);
   assert.equal(signin.status, 200);
