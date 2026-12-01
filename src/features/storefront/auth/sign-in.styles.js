@@ -322,7 +322,7 @@ const styles = [
   },
   {
     ".sign-in-demo": {
-      color: "#76766e",
+      color: "#6e6e68",
       fontSize: "12px",
       textAlign: "center",
       marginTop: "16px",

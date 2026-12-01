@@ -49,7 +49,7 @@ const styles = [
     },
   },
   { ".store-card-series": { color: "var(--rx-muted)" } },
-  { ".rx-card--dark .store-card-series": { color: "#86868b" } },
+  { ".rx-card--dark .store-card-series": { color: "#a1a1a6" } },
   { ".rx-card--dark .rx-new": { color: "#f0894a" } },
   {
     ".store-card strong": {

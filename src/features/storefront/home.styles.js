@@ -200,7 +200,7 @@ const styles = [
       color: "var(--rx-muted)",
     },
   },
-  { ".sound-campaign--dark .sound-campaign-price": { color: "#86868b" } },
+  { ".sound-campaign--dark .sound-campaign-price": { color: "#a1a1a6" } },
   {
     ".sound-art": {
       display: "block",
@@ -260,7 +260,7 @@ const styles = [
       color: "var(--rx-muted)",
     },
   },
-  { ".product-showcase-dark .product-showcase-category": { color: "#86868b" } },
+  { ".product-showcase-dark .product-showcase-category": { color: "#a1a1a6" } },
   {
     ".product-showcase-copy h3": {
       margin: "0",
