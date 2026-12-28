@@ -79,6 +79,10 @@ session, the catalogue and the signed-in cart live in one TanStack Query cache.
 Cart changes and checkout run one at a time, each on the latest server result. In
 development Vite proxies `/api/v1` calls to Express, so the browser sees a single origin.
 
+Every page needs the catalogue, so `index.html` requests it alongside the scripts
+and Vercel's CDN answers from a copy that it refreshes in the background. A stock
+figure on screen can therefore be a little old; checkout reads the real one.
+
 The API separates HTTP routes from services and Sequelize models. A few decisions
 carry most of the weight:
 

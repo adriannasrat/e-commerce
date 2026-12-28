@@ -7,8 +7,11 @@ test('the catalogue lists the headphones and leaves older products out', async (
   const { Product } = require('../../models');
   await Product.create({ title: 'Rose', description: 'A rose', price_ore: 4000 });
 
-  const { status, body } = await visitor()('GET', '/products');
+  const { status, headers, body } = await visitor()('GET', '/products');
   assert.equal(status, 200);
+  // The CDN may keep a copy, so the answer must never carry a visitor's cookie.
+  assert.match(headers.get('vercel-cdn-cache-control'), /stale-while-revalidate/);
+  assert.equal(headers.get('set-cookie'), null);
   assert.equal(body.length, 8);
   assert.deepEqual(
     body.map((product) => product.title),
