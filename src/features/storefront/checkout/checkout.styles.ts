@@ -279,6 +279,9 @@ export const checkoutStyles = ` .cp {
 	 align-items: center;
 	 font-size: 15px;
 }
+ .cp-summary li > :last-child, .cp-lines li > :last-child {
+	 white-space: nowrap;
+}
  .cp-thumb {
 	 display: grid;
 	 place-items: center;
@@ -569,6 +572,23 @@ export const checkoutStyles = ` .cp {
 	 justify-content: center;
 	 gap: 12px;
 	 margin-top: 32px;
+}
+ /* The narrowest phones: smaller pictures keep each line's text on one row. */
+ @media (max-width: 374px) {
+	 .cp-summary, .cp-receipt {
+		 padding-inline: 20px;
+	}
+	 .cp-summary li, .cp-lines li {
+		 gap: 10px;
+	}
+	 .cp-thumb {
+		 width: 48px;
+		 height: 48px;
+	}
+	 .cp-thumb svg {
+		 width: 40px;
+		 height: 40px;
+	}
 }
  @media (max-width: 833px) {
 	 .cp-signin-columns, .cp-checkout-columns {
