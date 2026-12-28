@@ -337,6 +337,63 @@ export const checkoutStyles = ` .cp {
  .cp-placed h1 {
 	 margin-bottom: 12px;
 }
+ /* Back from Stripe: the wait, then a ring and a tick that draw themselves. */
+ .cp-processing {
+	 display: flex;
+	 flex-direction: column;
+	 align-items: center;
+	 justify-content: center;
+	 min-height: 70svh;
+	 text-align: center;
+}
+ .cp-processing > .rx-spinner {
+	 color: var(--rx-accent);
+	 margin-bottom: 28px;
+}
+ .cp-processing h1 {
+	 margin-bottom: 12px;
+}
+ .cp-processing p {
+	 max-width: 44ch;
+	 margin: 0 0 24px;
+	 color: var(--rx-muted);
+	 font-size: 17px;
+	 line-height: 1.5;
+}
+ .cp-confirmed-mark {
+	 display: block;
+	 width: 72px;
+	 height: 72px;
+	 margin: 0 auto 24px;
+	 fill: none;
+	 stroke: var(--rx-accent);
+	 stroke-width: 4;
+	 stroke-linecap: round;
+	 stroke-linejoin: round;
+}
+ .cp-confirmed-mark > * {
+	 stroke-dasharray: 1;
+	 animation: cp-draw 450ms var(--ease-out) both;
+}
+ .cp-confirmed-mark > path {
+	 animation-duration: 250ms;
+	 animation-delay: 300ms;
+}
+ @keyframes cp-draw {
+	 from {
+		 stroke-dashoffset: 1;
+		 opacity: 0;
+	}
+	 to {
+		 stroke-dashoffset: 0;
+		 opacity: 1;
+	}
+}
+ @media (prefers-reduced-motion: reduce) {
+	 .cp-confirmed-mark > * {
+		 animation: none;
+	}
+}
  .cp-placed-lead {
 	 margin: 0 0 32px;
 	 font-size: 17px;
