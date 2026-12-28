@@ -58,7 +58,7 @@ export default function StorefrontFooter({ currentPage }) {
         More ways to shop: <a href={paths.compare}>compare any two models</a> or <a href={paths.journal}>read the listening journal</a>.
       </p>
       <div className="res-footer-credit">
-        <span>Copyright © 2026 RESONANCE concept. Designed and built by{" "}<a href="https://a-n-v.vercel.app/">Adrian</a>.</span>
+        <span>Copyright © 2026 RESONANCE concept. Designed and built by{" "}<a href="https://a-n-v.vercel.app/" target="_blank" rel="noopener">Adrian</a>.</span>
         <span>Sweden · SEK</span>
       </div>
     </div>
