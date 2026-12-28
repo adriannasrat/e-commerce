@@ -139,7 +139,7 @@ test("express delivery is added to the total, and the order goes to Stripe to be
 test("back from Stripe, the order page waits for the confirmation", async () => {
   mockApi.on("GET /users/me", 200, user);
   mockApi.on("GET /cart", 200, { id: null, items: [] });
-  mockApi.on("GET /orders/42", 200, order("express", 14900, "pending"));
+  mockApi.on("POST /orders/42/confirm", 200, order("express", 14900, "pending"));
   window.history.replaceState({}, "", "/order/42?payment=done");
   render(<Storefront />);
   expect(
@@ -147,7 +147,7 @@ test("back from Stripe, the order page waits for the confirmation", async () => 
   ).toHaveFocus();
   expect(screen.queryByText("RS-000042")).not.toBeInTheDocument();
 
-  mockApi.on("GET /orders/42", 200, order("express", 14900));
+  mockApi.on("POST /orders/42/confirm", 200, order("express", 14900));
   expect(
     await screen.findByRole("heading", { name: "Your order is confirmed." }, { timeout: 4000 }),
   ).toHaveFocus();
@@ -161,17 +161,17 @@ test("a late confirmation says not to pay again, and a failed check keeps waitin
   try {
     mockApi.on("GET /users/me", 200, user);
     mockApi.on("GET /cart", 200, { id: null, items: [] });
-    mockApi.on("GET /orders/42", 500, { error: "Something went wrong" });
+    mockApi.on("POST /orders/42/confirm", 500, { error: "Something went wrong" });
     window.history.replaceState({}, "", "/order/42?payment=done");
     render(<Storefront />);
     await screen.findByRole("heading", { name: "Processing your purchase." });
     expect(screen.queryByText(/do not pay again/)).not.toBeInTheDocument();
-    await act(() => vi.advanceTimersByTimeAsync(15000));
+    await act(() => vi.advanceTimersByTimeAsync(5000));
     expect(screen.getByText(/do not pay again/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Go to your account" })).toHaveAttribute("href", "/account");
 
-    mockApi.on("GET /orders/42", 200, order("standard", 0));
-    await act(() => vi.advanceTimersByTimeAsync(2500));
+    mockApi.on("POST /orders/42/confirm", 200, order("standard", 0));
+    await act(() => vi.advanceTimersByTimeAsync(3500));
     expect(screen.getByRole("heading", { name: "Your order is confirmed." })).toBeInTheDocument();
   } finally {
     vi.useRealTimers();

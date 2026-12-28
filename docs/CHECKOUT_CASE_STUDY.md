@@ -40,7 +40,7 @@ stateDiagram-v2
   direction LR
   [*] --> Bag
   Bag --> Pending: checkout reserves stock
-  Pending --> Paid: signed webhook
+  Pending --> Paid: Stripe says it is paid
   Pending --> Cancelled: cancelled, bag changed or page expired
   Cancelled --> Bag: stock returns
   Paid --> [*]: bag emptied
@@ -58,9 +58,9 @@ stateDiagram-v2
    site.
 4. **Confirm.** Stripe calls `POST /api/v1/payments/webhook`. The API checks
    Stripe's signature over the raw body, then marks the order `paid` and
-   empties the bag in one transaction. Returning to `/order/:id` changes
-   nothing; that page only asks the API every two seconds until the order is
-   paid.
+   empties the bag in one transaction. When the visitor returns to
+   `/order/:id`, the API also asks Stripe directly, so whichever answer comes
+   first confirms the order.
 
 ## The decisions that carry it
 
@@ -82,12 +82,16 @@ returns its open order and the same Stripe page. Stripe's idempotency key is
 page. Once paid, the bag no longer exists and a repeat finds the paid order. A
 test sends five checkouts for the same bag at once and gets one order.
 
-**Only the webhook marks an order paid.** The return from Stripe arrives
-through the visitor's browser and can be forged; the webhook is signed with a
-secret only Stripe and the API share. Marking paid checks that the order is
-still `pending` and belongs to that Stripe session, so a repeated or late event
-changes nothing. *Cost:* the order page shows "waiting" for a moment after the
-visitor returns, and local development needs the Stripe CLI to forward events.
+**Only Stripe's own word marks an order paid.** The return from Stripe arrives
+through the visitor's browser and can be forged, so it proves nothing. The API
+trusts two answers: the webhook, signed with a secret only Stripe and the API
+share, and Stripe's reply when the API asks about the session itself. An
+earlier version had only the webhook, which left the visitor waiting for as
+long as it was late. Now the visitor is answered at once, and the webhook
+covers those who close the tab. Marking paid checks that the order is still
+`pending` and belongs to that Stripe session, so whichever comes second changes
+nothing. *Cost:* one extra call to Stripe when the visitor returns before the
+webhook has arrived.
 
 **The bag stays until the payment goes through.** An earlier version emptied
 the bag when the order was placed. A visitor who went back from Stripe found

@@ -23,6 +23,10 @@ function useFakeStripe() {
     return session;
   };
   payments.checkoutUrl = async (id) => (fakeStripe.sessions.get(id)?.open ? fakeStripe.sessions.get(id).url : null);
+  payments.isPaid = async (id) => {
+    if (fakeStripe.fail) throw new Error('Stripe is down');
+    return Boolean(fakeStripe.sessions.get(id).paid);
+  };
   // A session marked `paid` was completed at Stripe and cannot be closed.
   payments.closeCheckout = async (id) => {
     const session = fakeStripe.sessions.get(id);

@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { paths } from "../routes";
 import { Spinner } from "../ui/Loading";
 
-// Stripe usually confirms within a few seconds. After this long the page says
-// that it is late, so nobody wonders whether to pay again.
-const LATE_AFTER_MS = 15000;
+// The API normally has Stripe's answer within a second or two. Past this,
+// something is wrong at Stripe or on the network, and the page says so.
+const LATE_AFTER_MS = 5000;
 
-// Shown to a visitor back from Stripe until its confirmation reaches the API.
+// Shown to a visitor back from Stripe until the API knows the payment is in.
 export function ProcessingPurchase() {
   const [late, setLate] = useState(false);
   useEffect(() => {
@@ -22,7 +22,7 @@ export function ProcessingPurchase() {
       <p role="status">
         {late
           ? "The confirmation is taking longer than usual. Your order is saved, so please do not pay again. It will also show up in your account."
-          : "This takes a few seconds. Please keep this page open."}
+          : "This only takes a moment. Please keep this page open."}
       </p>
       {late && (
         <a className="cp-secondary" href={paths.account}>

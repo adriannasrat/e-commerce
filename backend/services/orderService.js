@@ -175,7 +175,21 @@ async function resumePayment(userId, orderId) {
   return { checkout_url: url };
 }
 
-// Called for Stripe's confirmation. Repeats and late events change nothing.
+// The visitor is back from Stripe. Stripe itself is asked whether the payment
+// went through, so nobody waits for the webhook. The visitor's word is never
+// enough, and without an answer the order stays as it is.
+async function confirmPayment(userId, orderId) {
+  const order = Number.isInteger(orderId) && await Order.findOne({ where: { id: orderId, user_id: userId } });
+  if (!order) throw new HttpError(404, 'Order not found');
+  if (order.status === 'pending' && order.stripe_session_id) {
+    const paid = await payments.isPaid(order.stripe_session_id).catch(() => false);
+    if (paid) await markPaid(order.id, order.stripe_session_id);
+  }
+  return getOrder(userId, orderId);
+}
+
+// Called once Stripe has said, by webhook or when asked, that the payment went
+// through. Whichever comes second changes nothing.
 async function markPaid(orderId, sessionId) {
   await inTransaction(async (transaction) => {
     const order = await Order.findOne({ where: { id: orderId }, lock: transaction.LOCK.UPDATE, transaction });
@@ -249,6 +263,7 @@ module.exports = {
   cancelOpenPayments,
   cancelOrder,
   cancelPayment,
+  confirmPayment,
   getOrder,
   getOrders,
   markPaid,

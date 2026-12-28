@@ -156,13 +156,24 @@ export default function OrderPage({ id }: { id: string }) {
     new URLSearchParams(useLocation().search).get("payment") === "done";
   const order = useQuery({
     queryKey: ["order", user?.id, id],
-    queryFn: () => api<Order>("GET", `/orders/${encodeURIComponent(id)}`),
+    // Straight after paying, the API asks Stripe itself whether it went through.
+    queryFn: () =>
+      returnedFromStripe
+        ? api<Order>("POST", `/orders/${encodeURIComponent(id)}/confirm`)
+        : api<Order>("GET", `/orders/${encodeURIComponent(id)}`),
     enabled: Boolean(user),
     retry: false,
     // Until Stripe confirms or the hold expires, the order is checked again.
-    // Straight after paying, a failed check is no reason to stop asking.
-    refetchInterval: ({ state: { data, error } }) =>
-      (data ? data.status === "pending" : returnedFromStripe && !isMissing(error)) ? 2000 : false,
+    // Straight after paying, a failed check is no reason to stop asking, and
+    // the first checks come quickly.
+    refetchInterval: ({ state }) => {
+      const waiting = state.data
+        ? state.data.status === "pending"
+        : returnedFromStripe && !isMissing(state.error);
+      if (!waiting) return false;
+      const checks = state.dataUpdateCount + state.errorUpdateCount;
+      return returnedFromStripe && checks < 5 ? 1000 : 3000;
+    },
   });
   // Once paid, the server has emptied the bag, so it is loaded again.
   const queryClient = useQueryClient();

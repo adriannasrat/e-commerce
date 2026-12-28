@@ -57,6 +57,35 @@ test("payments", async (t) => {
     assert.equal(await stockOf(product), 2);
   });
 
+  await t.test("a visitor back from Stripe is confirmed without waiting for the webhook", async () => {
+    const api = await shopper();
+    const product = await stocked(3);
+    const placed = await order(api, product);
+    const confirm = (as = api) => as("POST", `/orders/${placed.id}/confirm`);
+
+    // Coming back proves nothing: Stripe has to say that it is paid.
+    assert.equal((await confirm()).body.status, "pending");
+    fakeStripe.sessions.get(`cs_test_${placed.id}`).paid = true;
+    assert.equal((await confirm(await shopper())).status, 404);
+    fakeStripe.fail = true;
+    try {
+      assert.equal((await confirm()).body.status, "pending");
+    } finally {
+      fakeStripe.fail = false;
+    }
+
+    // Asking twice at once, with the webhook arriving too, pays only once.
+    const [first, second] = await Promise.all([
+      confirm(),
+      confirm(),
+      deliver("checkout.session.completed", placed.id),
+    ]);
+    assert.equal(first.body.status, "paid");
+    assert.equal(second.body.status, "paid");
+    assert.equal(await stockOf(product), 2);
+    assert.equal((await api("GET", "/cart")).body.items.length, 0);
+  });
+
   await t.test("an event for another session, or an unpaid one, changes nothing", async () => {
     const api = await shopper();
     const placed = await order(api, await stocked(3));

@@ -101,9 +101,11 @@ carry most of the weight:
 - **Placing an order runs in a single transaction.** Stock rows are locked in a
   fixed order to avoid deadlocks, and a repeated request for an unchanged bag
   returns its open order.
-- **Only Stripe's signed webhook marks an order paid.** The order reserves its
+- **Only Stripe's own word marks an order paid.** The order reserves its
   stock, then Stripe Checkout takes the payment outside any database
-  transaction. A payment page that expires cancels the order and returns its
+  transaction. When the visitor returns, the API asks Stripe whether it is paid,
+  so nobody waits for the webhook; the signed webhook covers those who never
+  return. A payment page that expires cancels the order and returns its
   stock, and repeated or late events change nothing.
 - **A demo account lasts one visit.** Signing out closes its open payments,
   returns their stock and removes the account with its bag and orders.
@@ -124,7 +126,9 @@ sequenceDiagram
   S->>A: checkout.session.completed, signed
   A->>D: Mark the order paid and empty the bag
   S-->>B: Back to /order/:id
-  B->>A: Check the order until it is paid
+  B->>A: POST /orders/:id/confirm
+  A->>S: Is it paid? Asked only if the webhook has not arrived
+  A-->>B: The paid order
 ```
 
 ## Run it locally

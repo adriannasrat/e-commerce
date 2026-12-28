@@ -30,6 +30,10 @@ router.post('/:orderId/payment', wrap(async (req, res) => {
   res.json(await orderService.resumePayment(req.user.id, Number(req.params.orderId)));
 }));
 
+router.post('/:orderId/confirm', wrap(async (req, res) => {
+  res.json(await orderService.confirmPayment(req.user.id, Number(req.params.orderId)));
+}));
+
 router.post('/:orderId/cancel', wrap(async (req, res) => {
   const orderId = Number(req.params.orderId);
   await orderService.cancelPayment(req.user.id, orderId);
