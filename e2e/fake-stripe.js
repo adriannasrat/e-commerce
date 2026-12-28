@@ -1,6 +1,6 @@
 // A small stand-in for Stripe, used only by the end-to-end tests so they run
-// without network access or real keys. It answers the three calls the API
-// makes, shows a payment page, and on payment sends a signed
+// without network access or real keys. It answers the three calls about payment
+// pages (the demo customer is not found, so the API goes on without one), shows a payment page, and on payment sends a signed
 // checkout.session.completed event to the API's webhook, as Stripe does. The
 // API checks that signature exactly as it checks Stripe's.
 const http = require('node:http');

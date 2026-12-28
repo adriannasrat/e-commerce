@@ -112,7 +112,7 @@ test("express delivery is added to the total, and the order goes to Stripe to be
     name: "Order summary",
   });
   expect(summary).toHaveTextContent("Total3 580 SEK");
-  expect(screen.getByText("4242 4242 4242 4242")).toBeInTheDocument();
+  expect(screen.getByText(/A test card is already/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("radio", { name: /Express delivery/ }));
   expect(summary).toHaveTextContent("Delivery149 SEK");
   expect(summary).toHaveTextContent("Total3 729 SEK");
