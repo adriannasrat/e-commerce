@@ -27,6 +27,8 @@
     <meta property="og:image:alt" content="The RESONANCE home page with graphite over-ear headphones" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="manifest" href="/manifest.json" />
+    <!-- Every page needs the catalogue, so it loads alongside the scripts. -->
+    <link rel="preload" href="/api/v1/products" as="fetch" crossorigin="anonymous" />
     <title>RESONANCE</title>
   </head>
   <body>
