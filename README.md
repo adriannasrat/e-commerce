@@ -277,4 +277,4 @@ GitHub Actions runs all of these and a production build on every pull request.
 The code is released under the [MIT License](LICENSE). The images and films in
 `public/media` and the screenshots in `docs/screenshots` are not covered by it.
 
-Built by Adrian Nasrat.
+Built by [Adrian](https://a-n-v.vercel.app/).
