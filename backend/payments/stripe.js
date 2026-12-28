@@ -62,16 +62,19 @@ function demoCustomerId() {
 
 // What Stripe Checkout shows, in the storefront's colours: every line at the price it was ordered at, with
 // its finish and picture, delivery when it costs anything, and how to pay in
-// test mode beside the pay button. Stripe fetches the pictures itself, so they
-// are only sent from a public https address, never from localhost.
+// test mode beside the pay button.
 // When the order was placed. Both the hold and the idempotency key follow
 // from it, so every request for one order is the same request to Stripe, and
 // an order id reused after a database reset never meets an older key.
 const placedAt = (order) => new Date(order.placed_at).getTime();
 
+// Stripe fetches the pictures itself and cannot reach localhost, so a store
+// running there borrows them from the live site.
+const LIVE_SITE = 'https://resonance-commerce.vercel.app';
+
 function checkoutParams({ order, origin, customer }) {
-  const isPublic = origin.startsWith('https://');
-  const picture = (path) => (path && isPublic ? [`${origin}/media/${path}`] : undefined);
+  const pictures = origin.startsWith('https://') ? origin : LIVE_SITE;
+  const picture = (path) => (path ? [`${pictures}/media/${path}`] : undefined);
   const line = (name, unitAmount, quantity, description, images) => ({
     quantity,
     price_data: { currency: 'sek', unit_amount: unitAmount, product_data: { name, description, images } },
@@ -91,7 +94,7 @@ function checkoutParams({ order, origin, customer }) {
       button_color: '#b8461b',
       border_style: 'rounded',
       font_family: 'inter',
-      icon: isPublic ? { type: 'url', url: `${origin}/logo512.png` } : undefined,
+      icon: { type: 'url', url: `${pictures}/logo512.png` },
     },
     line_items: lineItems,
     client_reference_id: String(order.id),

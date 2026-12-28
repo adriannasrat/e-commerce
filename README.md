@@ -232,8 +232,8 @@ stripe listen --forward-to localhost:5001/api/v1/payments/webhook --events check
 
 Stripe's page offers the saved test card of one shared demo customer, which the
 API creates in your Stripe sandbox the first time.
-Product pictures are left out of Stripe's page locally, since Stripe cannot
-fetch them from localhost.
+Stripe cannot fetch pictures from localhost, so locally its page shows the ones
+from the live site.
 
 ## Tests
 
