@@ -7,7 +7,7 @@ import { ApiError, api } from "../api";
 import { useAuth } from "../auth/AuthContext";
 import { formatPrice } from "../products";
 import { PageLoading } from "../ui/Loading";
-import { ConfirmedMark, ProcessingPurchase } from "./AfterPayment";
+import { ConfirmedPurchase, ProcessingPurchase } from "./AfterPayment";
 import OrderLines from "./OrderLines";
 import { paths } from "../routes";
 import { checkoutStyles } from "./checkout.styles";
@@ -23,12 +23,8 @@ import {
   statusLabel,
 } from "./orderDetails";
 
-// What the page says at each step. Straight after paying, it confirms the
-// purchase; opened later, it shows how far the order has come.
-function headline(order: Order, justPaid: boolean) {
-  if (justPaid) {
-    return ["Your order is confirmed.", "Thank you. You can find it in your account at any time."];
-  }
+// What the page says at each step of an order.
+function headline(order: Order) {
   if (order.status === "paid") return ["Your order is placed.", ""];
   if (order.status === "cancelled") {
     return [
@@ -42,20 +38,12 @@ function headline(order: Order, justPaid: boolean) {
   ];
 }
 
-function OrderDetails({
-  order,
-  returnedFromStripe,
-}: {
-  order: Order;
-  returnedFromStripe: boolean;
-}) {
+function OrderDetails({ order }: { order: Order }) {
   const placedAt = new Date(order.placed_at);
   const delivery = deliveries[order.delivery];
-  const justPaid = returnedFromStripe && order.status === "paid";
-  const [title, detail] = headline(order, justPaid);
+  const [title, detail] = headline(order);
   return (
     <div className="cp-placed">
-      {justPaid && <ConfirmedMark />}
       <h1 id="order-title" tabIndex={-1}>
         {title}
       </h1>
@@ -68,7 +56,7 @@ function OrderDetails({
           </>
         )}
       </p>
-      {order.status !== "cancelled" && !justPaid && (
+      {order.status !== "cancelled" && (
         <ol className="cp-progress" aria-label="Order progress">
           {orderStages(order.status).map(({ label, done }) => (
             <li key={label} data-done={done}>
@@ -109,11 +97,6 @@ function OrderDetails({
           <a className="cp-primary" href={paths.store}>
             Continue shopping
           </a>
-          {justPaid && (
-            <a className="cp-secondary" href={paths.account}>
-              View your orders
-            </a>
-          )}
         </div>
       )}
       <p className="cp-note">
@@ -210,10 +193,11 @@ export default function OrderPage({ id }: { id: string }) {
       ) : processing ? (
         <ProcessingPurchase />
       ) : order.data ? (
-        <OrderDetails
-          order={order.data}
-          returnedFromStripe={returnedFromStripe}
-        />
+        returnedFromStripe && order.data.status === "paid" ? (
+          <ConfirmedPurchase order={order.data} />
+        ) : (
+          <OrderDetails order={order.data} />
+        )
       ) : order.isError ? (
         <Message
           title="Order not found."

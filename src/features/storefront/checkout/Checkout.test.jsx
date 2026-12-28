@@ -152,7 +152,7 @@ test("back from Stripe, the order page waits for the confirmation", async () => 
     await screen.findByRole("heading", { name: "Your order is confirmed." }, { timeout: 4000 }),
   ).toHaveFocus();
   expect(screen.getByText("RS-000042")).toBeInTheDocument();
-  expect(screen.getByText(/Express delivery to/)).toBeInTheDocument();
+  expect(screen.getByText("Express delivery")).toBeInTheDocument();
   expect(screen.getByText("3 729 SEK")).toBeInTheDocument();
 });
 
