@@ -15,3 +15,4 @@ later decision that changes one gets a record of its own.
 9. [Count failed sign-ins in the database](0009-failed-sign-ins-in-the-database.md)
 10. [Serve media from the storefront's CDN, in sizes that fit the screen](0010-media-on-the-cdn-in-fitting-sizes.md)
 11. [Replace Stripe with a local stand-in in the end-to-end tests](0011-stripe-stand-in-for-end-to-end-tests.md)
+12. [Ask Stripe about the payment when the visitor returns](0012-ask-stripe-when-the-visitor-returns.md)

@@ -45,7 +45,7 @@ test("a visitor browses, fills the bag, checks out with the demo and pays", asyn
   await page.getByRole("button", { name: "Pay" }).click();
 
   // Only the signed webhook marks the order paid; the page waits for it.
-  await expect(page.getByRole("heading", { name: "Your order is placed." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your order is confirmed." })).toBeVisible();
   await expect(page.getByText("3 729 SEK")).toBeVisible();
   await expect(bagButton(page)).toHaveAccessibleName("Shopping bag, 0 items");
 

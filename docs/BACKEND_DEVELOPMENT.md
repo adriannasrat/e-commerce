@@ -82,8 +82,10 @@ change to the cart itself. `POST /api/v1/orders/:id/cancel` closes an unpaid
 order's payment and returns its stock, and signing out of a demo account does
 the same for all its orders before removing the account. Orders are `pending`, `paid` or
 `cancelled`, and the database requires a payment time on every paid order.
-Only `POST /api/v1/payments/webhook`, with Stripe's signature, marks an order
-`paid` and empties its cart; an expired session cancels it and returns its stock. An unpaid order's
+`POST /api/v1/payments/webhook`, with Stripe's signature, marks an order `paid`
+and empties its cart; an expired session cancels it and returns its stock.
+`POST /api/v1/orders/:id/confirm`, sent when the visitor returns, asks Stripe
+whether the order's session is paid and then does the same. An unpaid order's
 payment page is reopened with `POST /api/v1/orders/:id/payment`. Each order records its delivery, `standard` or `express`,
 with the price the server set for it, and `GET /api/v1/orders/:id` returns one
 of the signed-in user's orders.

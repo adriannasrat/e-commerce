@@ -279,6 +279,9 @@ export const checkoutStyles = ` .cp {
 	 align-items: center;
 	 font-size: 15px;
 }
+ .cp-summary li > :last-child, .cp-lines li > :last-child {
+	 white-space: nowrap;
+}
  .cp-thumb {
 	 display: grid;
 	 place-items: center;
@@ -336,6 +339,143 @@ export const checkoutStyles = ` .cp {
 }
  .cp-placed h1 {
 	 margin-bottom: 12px;
+}
+ /* Back from Stripe: one ring that turns while the purchase is processed and
+    closes around a tick once it is confirmed, then the receipt. */
+ .cp-after {
+	 display: flex;
+	 flex-direction: column;
+	 align-items: center;
+	 max-width: 560px;
+	 margin: 0 auto;
+	 padding-top: clamp(16px, 6svh, 64px);
+	 text-align: center;
+}
+ .cp-after--processing {
+	 min-height: 80svh;
+}
+ .cp-ring {
+	 position: relative;
+	 display: grid;
+	 place-items: center;
+	 width: 96px;
+	 height: 96px;
+	 margin-bottom: 32px;
+	 color: var(--rx-accent);
+}
+ .cp-ring svg {
+	 position: absolute;
+	 inset: 0;
+	 fill: none;
+	 stroke: currentColor;
+	 stroke-width: 3;
+	 stroke-linecap: round;
+	 stroke-linejoin: round;
+	 overflow: visible;
+}
+ .cp-ring .rx-spinner {
+	 font-size: 30px;
+}
+ .cp-ring .cp-ring-track {
+	 stroke: var(--rx-line);
+}
+ .cp-ring-line {
+	 transform-origin: center;
+	 stroke-dasharray: 0.22 1;
+	 animation: cp-turn 1.1s linear infinite;
+}
+ .cp-ring[data-confirmed=true] .cp-ring-track {
+	 fill: #fbe9e1;
+	 stroke: none;
+	 transform-origin: center;
+	 animation: cp-pop 500ms var(--ease-out) both;
+}
+ .cp-ring[data-confirmed=true] .cp-ring-line {
+	 stroke-dasharray: 1;
+	 rotate: -90deg;
+	 animation: cp-draw 600ms var(--ease-out) both;
+}
+ .cp-ring path {
+	 stroke-width: 5;
+	 stroke-dasharray: 1;
+	 animation: cp-draw 300ms var(--ease-out) 350ms both;
+}
+ .cp-after h1 {
+	 margin-bottom: 12px;
+	 text-wrap: balance;
+}
+ .cp-after-lead {
+	 max-width: 40ch;
+	 margin: 0 0 28px;
+	 color: var(--rx-muted);
+	 font-size: 19px;
+	 line-height: 1.45;
+	 text-wrap: balance;
+}
+ .cp-after-lead strong {
+	 color: var(--rx-ink);
+	 font-weight: 600;
+	 white-space: nowrap;
+}
+ .cp-receipt {
+	 width: 100%;
+	 margin-top: 12px;
+	 padding: 28px;
+	 border-radius: var(--rx-radius-panel);
+	 background: var(--rx-gray);
+	 text-align: left;
+}
+ .cp-receipt .cp-lines {
+	 margin: 0 0 24px;
+}
+ .cp-receipt .cp-thumb--large {
+	 background: #fff;
+}
+ .cp-receipt dl {
+	 margin: 0;
+	 padding-top: 20px;
+	 gap: 10px;
+}
+ .cp-receipt dl > div:not(.cp-total) dt {
+	 color: var(--rx-muted);
+}
+ .cp-receipt .cp-total {
+	 padding-top: 6px;
+	 font-size: 21px;
+}
+ .cp-after .cp-placed-actions {
+	 width: 100%;
+}
+ .cp-after .cp-placed-actions > a {
+	 flex: 1;
+}
+ .cp-after .cp-note {
+	 margin-top: 24px;
+}
+ /* The receipt rises into place just after the tick. */
+ .cp-after > .cp-receipt, .cp-after > .cp-placed-actions, .cp-after > .cp-note {
+	 animation: cp-rise 600ms var(--ease-out) 250ms both;
+}
+ .cp-after > .cp-placed-actions, .cp-after > .cp-note {
+	 animation-delay: 330ms;
+}
+ @keyframes cp-turn {
+	 to { transform: rotate(360deg); }
+}
+ @keyframes cp-pop {
+	 from { transform: scale(0.8); opacity: 0; }
+}
+ @keyframes cp-draw {
+	 from { stroke-dashoffset: 1; opacity: 0; }
+	 to { stroke-dashoffset: 0; opacity: 1; }
+}
+ @keyframes cp-rise {
+	 from { transform: translateY(16px); opacity: 0; }
+}
+ @media (prefers-reduced-motion: reduce) {
+	 .cp-ring *, .cp-after > * {
+		 animation: none !important;
+	}
 }
  .cp-placed-lead {
 	 margin: 0 0 32px;
@@ -432,6 +572,23 @@ export const checkoutStyles = ` .cp {
 	 justify-content: center;
 	 gap: 12px;
 	 margin-top: 32px;
+}
+ /* The narrowest phones: smaller pictures keep each line's text on one row. */
+ @media (max-width: 374px) {
+	 .cp-summary, .cp-receipt {
+		 padding-inline: 20px;
+	}
+	 .cp-summary li, .cp-lines li {
+		 gap: 10px;
+	}
+	 .cp-thumb {
+		 width: 48px;
+		 height: 48px;
+	}
+	 .cp-thumb svg {
+		 width: 40px;
+		 height: 40px;
+	}
 }
  @media (max-width: 833px) {
 	 .cp-signin-columns, .cp-checkout-columns {

@@ -77,6 +77,17 @@ const payments = {
     return session.status === 'open' ? session.url : null;
   },
 
+  // Whether Stripe has taken the payment. A visitor is waiting for the answer,
+  // so a slow call is given up; the page asks again.
+  async isPaid(sessionId) {
+    const session = await stripe().checkout.sessions.retrieve(
+      sessionId,
+      {},
+      { timeout: 3000, maxNetworkRetries: 0 },
+    );
+    return session.payment_status === 'paid';
+  },
+
   // Closes an unpaid order's payment page, so it can no longer take a payment.
   // False when Stripe has already completed it.
   async closeCheckout(sessionId) {
