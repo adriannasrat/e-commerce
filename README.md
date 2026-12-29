@@ -9,8 +9,8 @@ Stripe in test mode, so no real money is ever taken.
 **Live demo: [resonance-commerce.vercel.app](https://resonance-commerce.vercel.app)**
 
 Add something to the bag and check out with *Continue with the demo*, which needs
-no email or password. Pay with Stripe's test card 4242 4242 4242 4242, any future
-expiry date and any CVC. Demo accounts and their orders are cleared every night.
+no email or password. On Stripe's page a test card is already filled in, so just
+press *Pay*. Demo accounts and their orders are cleared every night.
 
 <p align="center">
   <img src="docs/screenshots/home.jpg" alt="The home page: Less noise. More feeling., above graphite over-ear headphones" width="74%">
@@ -230,9 +230,10 @@ In a second terminal, forward Stripe's events to it:
 stripe listen --forward-to localhost:5001/api/v1/payments/webhook --events checkout.session.completed,checkout.session.expired,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed
 ```
 
-Pay with the test card 4242 4242 4242 4242, any future expiry date and any CVC.
-Product pictures are left out of Stripe's page locally, since Stripe cannot
-fetch them from localhost.
+Stripe's page offers the saved test card of one shared demo customer, which the
+API creates in your Stripe sandbox the first time.
+Stripe cannot fetch pictures from localhost, so locally its page shows the ones
+from the live site.
 
 ## Tests
 

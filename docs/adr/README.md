@@ -16,3 +16,4 @@ later decision that changes one gets a record of its own.
 10. [Serve media from the storefront's CDN, in sizes that fit the screen](0010-media-on-the-cdn-in-fitting-sizes.md)
 11. [Replace Stripe with a local stand-in in the end-to-end tests](0011-stripe-stand-in-for-end-to-end-tests.md)
 12. [Ask Stripe about the payment when the visitor returns](0012-ask-stripe-when-the-visitor-returns.md)
+13. [Pay as one demo customer with a saved test card](0013-one-demo-customer-at-stripe.md)

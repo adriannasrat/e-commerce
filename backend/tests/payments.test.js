@@ -31,8 +31,20 @@ test('Stripe shows each line with its finish, picture and price, then delivery',
   assert.equal(params.expires_at, Date.parse(order.placed_at) / 1000 + 31 * 60);
 });
 
-test('pictures are left out where Stripe cannot fetch them', () => {
+test('everyone pays as the demo customer, by card, on a page that looks like the store', () => {
+  const params = checkoutParams({ order, origin: 'https://shop.example', customer: 'cus_demo' });
+  assert.equal(params.customer, 'cus_demo');
+  assert.equal(params.customer_email, undefined);
+  assert.deepEqual(params.allowed_payment_method_types, ['card']);
+  assert.equal(params.branding_settings.display_name, 'RESONANCE');
+  assert.equal(params.branding_settings.icon.url, 'https://shop.example/logo512.png');
+});
+
+test('a store on localhost borrows its pictures from the live site', () => {
   const params = checkoutParams({ order: { ...order, delivery_ore: 0 }, origin: 'http://localhost:3000' });
   assert.equal(params.line_items.length, 1);
-  assert.equal(params.line_items[0].price_data.product_data.images, undefined);
+  assert.deepEqual(params.line_items[0].price_data.product_data.images, [
+    'https://resonance-commerce.vercel.app/media/products/atlas.webp',
+  ]);
+  assert.equal(params.success_url, 'http://localhost:3000/order/7?payment=done');
 });

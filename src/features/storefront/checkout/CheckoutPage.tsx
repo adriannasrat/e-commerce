@@ -12,7 +12,7 @@ import { paths } from "../routes";
 import { Spinner } from "../ui/Loading";
 import { checkoutStyles } from "./checkout.styles";
 import { type DeliveryId, type Order, deliveries, deliveryPrice } from "./orderDetails";
-import { TEST_CARD, goToPayment } from "./payment";
+import { goToPayment } from "./payment";
 
 interface Product {
   id: string;
@@ -239,8 +239,8 @@ function CheckoutForm({ bag, placing, setPlacing }: { bag: Bag; placing: boolean
               detail="You pay on Stripe's secure page. Card details never reach this site."
             />
             <p className="cp-test-card">
-              Stripe runs in test mode, so no real card is charged. Pay with the test card{" "}
-              <strong>{TEST_CARD}</strong>, any future expiry date and any CVC.
+              This is a demo, so no real money is taken. A test card is already
+              filled in on the next page. Just press Pay.
             </p>
           </section>
         </div>

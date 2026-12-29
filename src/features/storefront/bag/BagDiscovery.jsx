@@ -20,7 +20,7 @@ const questions = [
   ],
   [
     "Which payments do you accept?",
-    "Cards, through Stripe in test mode. Pay with the test card 4242 4242 4242 4242: no real card is charged.",
+    "Cards, through Stripe in test mode. A test card is already filled in, and no real money is taken.",
   ],
 ];
 

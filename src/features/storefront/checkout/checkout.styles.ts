@@ -252,10 +252,6 @@ export const checkoutStyles = ` .cp {
 	 font-size: 14px;
 	 line-height: 1.5;
 }
- .cp-test-card strong {
-	 font-variant-numeric: tabular-nums;
-	 white-space: nowrap;
-}
 /* Starts level with the address box: the step heading (32px), its margin (8px) and the gap (12px) above it. */
  .cp-summary {
 	 margin-top: 52px;
