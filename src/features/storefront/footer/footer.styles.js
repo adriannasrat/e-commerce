@@ -16,7 +16,7 @@ const footerStyles = {
   '.res-footer-directory h2': { margin: '0 0 9px', fontSize: 12, fontWeight: 600, color: 'var(--rx-ink)', letterSpacing: '-0.01em' },
   '.res-footer-directory ul': { listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 10 },
   '.res-footer-more': { margin: 0, paddingBlock: '2px 10px', borderBottom: line },
-  '.res-footer-more a': { color: 'var(--rx-link) !important', textDecoration: 'underline !important' },
+  '.res-footer-more a, .res-footer-credit a': { color: 'var(--rx-link) !important', textDecoration: 'underline !important' },
   '.res-footer-credit': { display: 'flex', justifyContent: 'space-between', gap: 12, paddingTop: 10 },
   '@media (max-width: 1023px)': {
     '.res-footer-directory': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', rowGap: 28 },
