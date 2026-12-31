@@ -6,6 +6,7 @@ const { logger: defaultLogger } = require('./logger');
 const { loadUser } = require('./auth/session');
 const userRoutes = require('./routes/userRoutes');
 const demoRoutes = require('./routes/demoRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const cartRoutes = require('./routes/cartRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const productRoutes = require('./routes/productRoutes');
@@ -24,6 +25,7 @@ function createApi() {
   api.use('/cart', cartRoutes);
   api.use('/orders', orderRoutes);
   api.use('/products', productRoutes);
+  api.use('/admin', adminRoutes);
   api.use((req, res) => res.status(404).json({ error: 'Not found' }));
   return api;
 }

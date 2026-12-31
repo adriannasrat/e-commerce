@@ -8,7 +8,7 @@ const normaliseEmail = (email) => email.trim().toLowerCase();
 // Unknown emails cost the same work as wrong passwords, so timing reveals neither.
 const unknownUserHash = hashPassword('unknown user');
 
-const toPublicUser = ({ id, email }) => ({ id, email });
+const toPublicUser = ({ id, email, role }) => ({ id, email, role });
 
 function readCredentials({ email, password } = {}) {
   if (typeof email !== 'string' || !email.includes('@') || typeof password !== 'string') {
@@ -46,4 +46,12 @@ async function authenticate(body, address) {
   return user;
 }
 
-module.exports = { authenticate, createUser, toPublicUser };
+// Used by the make-admin command only; no route leads here.
+async function makeAdmin(email) {
+  if (typeof email !== 'string' || !email.includes('@')) throw new HttpError(400, 'Give the email of an account');
+  const user = await User.findOne({ where: { email: normaliseEmail(email) } });
+  if (!user) throw new HttpError(404, 'No account has this email. Sign up on the site first');
+  return user.update({ role: 'admin' });
+}
+
+module.exports = { authenticate, createUser, makeAdmin, toPublicUser };

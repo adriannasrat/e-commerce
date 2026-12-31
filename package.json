@@ -29,6 +29,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc",
     "migrate": "node backend/migrate.js",
+    "make-admin": "node backend/make-admin.js",
     "start:api": "node backend/server.js",
     "test:api": "LOG_LEVEL=silent node --test backend/tests/*.test.js",
     "test:db": "LOG_LEVEL=silent node --test --test-concurrency=1 backend/tests/db/*.test.js",
