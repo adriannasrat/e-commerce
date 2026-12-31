@@ -13,7 +13,7 @@ import { Spinner } from "../ui/Loading";
 import { accountStyles } from "./account.styles";
 
 interface Auth {
-  user: { id: number; email: string } | null | undefined;
+  user: { id: number; email: string; role?: "customer" | "admin" } | null | undefined;
   signOut: () => Promise<void>;
 }
 interface CatalogueProduct {
@@ -130,6 +130,11 @@ export default function AccountPage() {
               <p className="ac-demo">
                 This is a demo account. Signing out removes it with its bag and orders.
               </p>
+            )}
+            {user.role === "admin" && (
+              <a className="cp-primary" href={paths.admin}>
+                Manage the store
+              </a>
             )}
             <button
               type="button"

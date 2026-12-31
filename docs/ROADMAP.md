@@ -68,10 +68,18 @@ Checkout guarantees, which every change must keep:
 - [x] Record major decisions in `docs/adr/`.
 - [x] Publish [Lighthouse results](LIGHTHOUSE.md) and a short [case study of the checkout design](CHECKOUT_CASE_STUDY.md).
 
+### Phase 4: Run the store
+
+- [x] Add an admin role, guarded in the API, and an admin interface at `/admin`.
+- [ ] Follow orders from payment to delivery: search, filters, shipping and export.
+- [ ] Look after products, prices and stock.
+- [ ] Show sales, best sellers and what needs doing in the overview.
+- [ ] List customers and payments, and refund through Stripe.
+
 ## Out of scope
 
 Real payments, legal texts for consumer sales, email receipts, password recovery,
-production backups, an admin interface and a CMS. Any of these can be added later
+production backups and a CMS. Any of these can be added later
 if the project's goal changes.
 
 ## Done means

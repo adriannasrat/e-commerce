@@ -37,6 +37,7 @@ press *Pay*. Demo accounts and their orders are cleared every night.
 - A bag that lives in the browser for guests and merges into the server cart on sign-in.
 - A checkout that locks stock, buys at most once per cart and freezes prices in the order history.
 - An account page at `/account` with every order, its status and a link to its details.
+- An admin interface at `/admin`, for accounts with the admin role, that starts with what needs doing.
 - Keyboard focus handling and reduced-motion support throughout.
 
 ## Stack
@@ -208,7 +209,7 @@ The database is a MySQL-compatible TiDB Cloud Starter cluster. Production needs
 
 Visitors can sign in to a demo account of their own without a password. Every
 night at 03:00 UTC, Vercel Cron calls `/api/v1/demo/reset`, which removes every
-account with its bags and orders and refills the stock. The call needs
+customer account with all bags and orders and refills the stock. Admins stay. The call needs
 `CRON_SECRET` set in the Vercel project, and the reset refuses all calls without it.
 
 Payments need `STRIPE_SECRET_KEY`, a test-mode key, and `STRIPE_WEBHOOK_SECRET`
@@ -235,6 +236,17 @@ API creates in your Stripe sandbox the first time.
 Stripe cannot fetch pictures from localhost, so locally its page shows the ones
 from the live site.
 
+### Managing the store
+
+Sign up on the site, then make that account an admin and open `/admin`:
+
+```bash
+npm run make-admin -- you@example.com
+```
+
+The command changes the database your environment points at. No page or request
+can grant the role.
+
 ## Tests
 
 | Command | Covers |
@@ -258,6 +270,7 @@ GitHub Actions runs all of these and a production build on every pull request.
 | Path | Purpose |
 | --- | --- |
 | `src/features/storefront/` | The storefront: pages, bag, account forms and styles |
+| `src/features/admin/` | The admin interface at `/admin` |
 | `backend/app.js`, `backend/server.js` | Express setup and server startup |
 | `backend/routes/`, `backend/services/`, `backend/models/` | HTTP, business logic and persistence |
 | `backend/migrations/` | Versioned database migrations |
