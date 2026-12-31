@@ -33,7 +33,7 @@ export function AuthProvider({ children }) {
         await api("POST", "/users/signout");
         // The next person on this device must never see the previous cart
         // or orders. A demo account is removed altogether on sign-out.
-        for (const key of ["cart", "orders", "order"]) {
+        for (const key of ["cart", "orders", "order", "admin"]) {
           queryClient.removeQueries({ queryKey: [key] });
         }
         setUser(null);

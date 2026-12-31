@@ -36,6 +36,7 @@ const AccountPage = lazy(() => import("./account/AccountPage"));
 const BagPage = lazy(() => import("./bag/BagPage"));
 const AddedToBag = lazy(() => import("./recommendations/AddedToBag"));
 const SignInPage = lazy(() => import("./auth/SignInPage"));
+const AdminApp = lazy(() => import("../admin/AdminApp"));
 
 function NotFound({ title, detail, href, action }) {
   return (
@@ -285,16 +286,30 @@ function StorefrontPages() {
   );
 }
 
+// The admin interface shares the session and the addresses, and nothing else.
+function Pages() {
+  if (useRoute().name === "admin") {
+    return (
+      <Suspense fallback={null}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
+  return (
+    <CatalogueGate>
+      <StorefrontPages />
+    </CatalogueGate>
+  );
+}
+
 export default function Storefront() {
   const [queryClient] = useState(createQueryClient);
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <CatalogueGate>
-          <AuthProvider>
-            <StorefrontPages />
-          </AuthProvider>
-        </CatalogueGate>
+        <AuthProvider>
+          <Pages />
+        </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
   );

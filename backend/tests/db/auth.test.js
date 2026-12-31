@@ -12,7 +12,7 @@ test('accounts, sessions and passwords', async (t) => {
 
   const signup = await api('POST', '/users/signup', credentials);
   assert.equal(signup.status, 201);
-  assert.deepEqual(Object.keys(signup.body).sort(), ['email', 'id']);
+  assert.deepEqual(Object.keys(signup.body).sort(), ['email', 'id', 'role']);
   assert.match(signup.setCookie, /HttpOnly/);
   assert.match(signup.setCookie, /SameSite=Lax/);
   assert.equal((await api('GET', '/users/me')).body.email, 'ada@example.test');

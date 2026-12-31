@@ -54,4 +54,11 @@ function requireUser(req, res, next) {
   next(req.user ? undefined : new HttpError(401, 'Sign in required'));
 }
 
-module.exports = { endSession, loadUser, requireUser, startSession };
+// The role is read with the session on every request, so taking it away works
+// at once.
+function requireAdmin(req, res, next) {
+  if (!req.user) return next(new HttpError(401, 'Sign in required'));
+  return next(req.user.role === 'admin' ? undefined : new HttpError(403, 'Not allowed'));
+}
+
+module.exports = { endSession, loadUser, requireAdmin, requireUser, startSession };

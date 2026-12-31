@@ -2,7 +2,7 @@ export type CollectionId = "over-ear" | "in-ear";
 export type CollectionSection = "models" | "compare";
 
 export type Route =
-  | { name: "home" | "store" | "compare" | "journal" | "bag" | "signIn" | "signUp" | "checkout" | "account" }
+  | { name: "home" | "store" | "compare" | "journal" | "bag" | "signIn" | "signUp" | "checkout" | "account" | "admin" }
   | { name: "product" | "added" | "order"; id: string }
   | { name: "collection"; id: CollectionId; section?: CollectionSection }
   | { name: "notFound" };
@@ -19,6 +19,7 @@ export const paths = {
   signUp: "/sign-up",
   checkout: "/checkout",
   account: "/account",
+  admin: "/admin",
   order: (id: string | number) => `/order/${encodeURIComponent(id)}`,
   product: (id: string) => `/product/${encodeURIComponent(id)}`,
   added: (id: string) => `/bag/added/${encodeURIComponent(id)}`,
@@ -36,6 +37,7 @@ const pages = {
   [paths.signUp]: "signUp",
   [paths.checkout]: "checkout",
   [paths.account]: "account",
+  [paths.admin]: "admin",
 } as const;
 
 function decode(segment: string): string | null {

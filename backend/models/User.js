@@ -16,6 +16,12 @@ const User = sequelize.define('User', {
     type: DataTypes.STRING,
     allowNull: false,
   },
+  role: {
+    type: DataTypes.STRING(16),
+    allowNull: false,
+    defaultValue: 'customer',
+    validate: { isIn: [['customer', 'admin']] },
+  },
 });
 
 

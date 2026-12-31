@@ -17,3 +17,4 @@ later decision that changes one gets a record of its own.
 11. [Replace Stripe with a local stand-in in the end-to-end tests](0011-stripe-stand-in-for-end-to-end-tests.md)
 12. [Ask Stripe about the payment when the visitor returns](0012-ask-stripe-when-the-visitor-returns.md)
 13. [Pay as one demo customer with a saved test card](0013-one-demo-customer-at-stripe.md)
+14. [Give accounts a role, and hand out admin only from the command line](0014-one-admin-role.md)

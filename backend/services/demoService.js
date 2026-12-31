@@ -27,12 +27,13 @@ async function removeDemoUser(user) {
 }
 
 // Removes everything visitors have created and refills the stock, so each day
-// starts as the first did.
+// starts as the first did. Only the accounts of admins stay.
 async function resetDemoData() {
   await sequelize.transaction(async (transaction) => {
-    for (const table of ['SignInFailures', 'Sessions', 'OrderLines', 'Orders', 'CartRows', 'Carts', 'Users']) {
+    for (const table of ['SignInFailures', 'Sessions', 'OrderLines', 'Orders', 'CartRows', 'Carts']) {
       await sequelize.query(`DELETE FROM ${table}`, { transaction });
     }
+    await sequelize.query("DELETE FROM Users WHERE role <> 'admin'", { transaction });
     await sequelize.query('UPDATE Products SET stock_quantity = :stock WHERE category IS NOT NULL', {
       replacements: { stock: DEMO_STOCK },
       transaction,

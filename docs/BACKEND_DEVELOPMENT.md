@@ -9,6 +9,7 @@ Startup logs and error responses never print raw driver errors or credentials.
 
 Sessions are httpOnly cookies, with only a digest of the token stored. Routes act
 on the signed-in user and never take a user id, so a cart can only be its owner's.
+The exception is `/api/v1/admin`, which sees the whole store and answers admins only.
 Every API route lives under `/api/v1`. In development Vite proxies `/api` to this
 port, so the browser sees one origin.
 
@@ -56,6 +57,7 @@ run with `LOG_LEVEL=silent`.
 - `npm run migrate` applies migrations not yet recorded in `SequelizeMeta`. They keep
   existing data, but MariaDB cannot roll back schema changes. Back up first, outside
   the repository, with `mariadb-dump -u webshop_user -p shop_db > ~/shop_db-backup.sql`.
+- `npm run make-admin -- <email>` makes an existing account an admin.
 - `npm run start:api` starts the API after MariaDB authentication succeeds.
 - `npm run test:api` needs no database.
 - `npm run test:db` covers migrations, accounts, carts and orders. It empties its
