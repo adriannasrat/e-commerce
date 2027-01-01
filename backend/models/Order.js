@@ -37,6 +37,13 @@ const Order = sequelize.define('Order', {
     defaultValue: 0,
   },
   stripe_session_id: DataTypes.STRING(255),
+  shipped_at: DataTypes.DATE,
+  delivered_at: DataTypes.DATE,
+  needs_review: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false,
+  },
 });
 
 module.exports = Order;

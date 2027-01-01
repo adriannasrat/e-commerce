@@ -14,6 +14,10 @@ test("arrival counts working days only", () => {
 });
 
 test("a paid order has passed placed and paid", () => {
-  expect(orderStages("paid").map(({ done }) => done)).toEqual([true, true, false, false]);
-  expect(orderStages("pending").map(({ done }) => done)).toEqual([true, false, false, false]);
+  const done = (order: Parameters<typeof orderStages>[0]) => orderStages(order).map((stage) => stage.done);
+  const sent = "2026-11-19T10:00:00Z";
+  expect(done({ status: "pending", shipped_at: null, delivered_at: null })).toEqual([true, false, false, false]);
+  expect(done({ status: "paid", shipped_at: null, delivered_at: null })).toEqual([true, true, false, false]);
+  expect(done({ status: "paid", shipped_at: sent, delivered_at: null })).toEqual([true, true, true, false]);
+  expect(done({ status: "paid", shipped_at: sent, delivered_at: sent })).toEqual([true, true, true, true]);
 });
