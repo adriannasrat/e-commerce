@@ -56,4 +56,4 @@ const getProductById = async (id) => {
   return product ? (await withMedia([product]))[0] : null;
 };
 
-module.exports = { getAllProducts, getProductById };
+module.exports = { getAllProducts, getProductById, toMedia };

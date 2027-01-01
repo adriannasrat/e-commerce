@@ -271,4 +271,5 @@ module.exports = {
   markPaid,
   placeOrder,
   resumePayment,
+  toOrder,
 };
