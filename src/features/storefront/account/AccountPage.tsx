@@ -36,7 +36,7 @@ function OrderSummary({ order }: { order: Order }) {
         <strong>{orderNumber(order.id)}</strong>
         <span>{formatDate(new Date(order.placed_at))}</span>
         <span className="cp-status" data-status={order.status}>
-          {statusLabel[order.status]}
+          {statusLabel(order)}
         </span>
       </span>
       <span className="ac-order-body">

@@ -25,6 +25,8 @@ import {
 
 // What the page says at each step of an order.
 function headline(order: Order) {
+  if (order.delivered_at) return ["Your order has arrived.", ""];
+  if (order.shipped_at) return ["Your order is on its way.", ""];
   if (order.status === "paid") return ["Your order is placed.", ""];
   if (order.status === "cancelled") {
     return [
@@ -58,7 +60,7 @@ function OrderDetails({ order }: { order: Order }) {
       </p>
       {order.status !== "cancelled" && (
         <ol className="cp-progress" aria-label="Order progress">
-          {orderStages(order.status).map(({ label, done }) => (
+          {orderStages(order).map(({ label, done }) => (
             <li key={label} data-done={done}>
               <span className="cp-dot" />
               {label}
@@ -71,10 +73,14 @@ function OrderDetails({ order }: { order: Order }) {
         <div className="cp-placed-delivery">
           <LocalShippingOutlined />
           <span>
-            <strong>Arrives {arrival(placedAt, order.delivery)}</strong>
+            <strong>
+              {order.delivered_at
+                ? `Delivered ${formatDate(new Date(order.delivered_at))}`
+                : `Arrives ${arrival(placedAt, order.delivery)}`}
+            </strong>
             <span>{delivery.title} to Storgatan 1, Stockholm</span>
           </span>
-          <span className="cp-status">{statusLabel[order.status]}</span>
+          <span className="cp-status">{statusLabel(order)}</span>
         </div>
         <OrderLines items={order.items} />
         <dl>

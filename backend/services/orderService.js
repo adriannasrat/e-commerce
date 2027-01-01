@@ -23,6 +23,8 @@ const toOrder = (order) => {
     status: order.status,
     placed_at: order.createdAt,
     paid_at: order.paid_at,
+    shipped_at: order.shipped_at,
+    delivered_at: order.delivered_at,
     delivery: order.delivery,
     delivery_ore: order.delivery_ore,
     subtotal_ore: subtotal,

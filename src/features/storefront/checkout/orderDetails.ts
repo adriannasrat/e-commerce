@@ -6,6 +6,8 @@ export interface Order {
   status: OrderStatus;
   placed_at: string;
   paid_at: string | null;
+  shipped_at: string | null;
+  delivered_at: string | null;
   delivery: DeliveryId;
   delivery_ore: number;
   subtotal_ore: number;
@@ -25,11 +27,14 @@ export const deliveries: Record<DeliveryId, { title: string; detail: string; pri
 export const deliveryPrice = (ore: number, format: (kronor: number) => string) =>
   ore ? format(ore / 100) : "Free";
 
-export const statusLabel: Record<OrderStatus, string> = {
-  pending: "Awaiting payment",
-  paid: "Paid",
-  cancelled: "Cancelled",
-};
+type Progress = Pick<Order, "status" | "shipped_at" | "delivered_at">;
+
+export function statusLabel({ status, shipped_at, delivered_at }: Progress) {
+  if (status === "pending") return "Awaiting payment";
+  if (status === "cancelled") return "Cancelled";
+  if (delivered_at) return "Delivered";
+  return shipped_at ? "Shipped" : "Paid";
+}
 
 export const orderNumber = (id: number) => `RS-${String(id).padStart(6, "0")}`;
 
@@ -56,12 +61,13 @@ export function arrival(placedAt: Date, delivery: DeliveryId) {
   return `${day.format(first)} – ${day.format(last)}`;
 }
 
-// The steps an order moves through. Preparing and delivered are shown for
-// orientation; this demo never ships, so they are never reached.
-export function orderStages(status: OrderStatus) {
-  const reached = status === "paid" ? 2 : status === "pending" ? 1 : 0;
-  return ["Placed", "Paid", "Preparing", "Delivered"].map((label, index) => ({
-    label,
-    done: index < reached,
-  }));
+// The steps an order moves through. The store marks it as shipped and then
+// as delivered in the admin.
+export function orderStages({ status, shipped_at, delivered_at }: Progress) {
+  return [
+    { label: "Placed", done: status !== "cancelled" },
+    { label: "Paid", done: status === "paid" },
+    { label: "Shipped", done: Boolean(shipped_at) },
+    { label: "Delivered", done: Boolean(delivered_at) },
+  ];
 }

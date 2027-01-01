@@ -18,3 +18,4 @@ later decision that changes one gets a record of its own.
 12. [Ask Stripe about the payment when the visitor returns](0012-ask-stripe-when-the-visitor-returns.md)
 13. [Pay as one demo customer with a saved test card](0013-one-demo-customer-at-stripe.md)
 14. [Give accounts a role, and hand out admin only from the command line](0014-one-admin-role.md)
+15. [Keep shipping and delivery beside the payment status](0015-fulfilment-beside-payment.md)
